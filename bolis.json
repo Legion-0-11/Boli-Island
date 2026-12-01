@@ -126,6 +126,11 @@
       "name": "Fresas Nutella",
       "qty": 25,
       "type": "leche"
+    },
+    {
+      "name": "Nuez",
+      "qty": 0,
+      "type": "leche"
     }
   ],
   "prices": {
