@@ -1973,29 +1973,58 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     <div class="glass stat"><b id="tQty">0</b><span>bolis en total</span></div>
   </div>
 
-  <div class="glass filebar">
-    <div id="fstatus">Sin archivo vinculado: los datos solo están en el navegador.</div>
-    <details class="syncd"><summary>Archivo y sincronización</summary>
-    <div class="row">
-      <button type="button" id="bCreate" class="primary">Crear archivo en el escritorio</button>
-      <button type="button" id="bOpen">Abrir archivo existente</button>
-      <button type="button" id="bReconn" hidden>Reconectar archivo</button>
-      <button type="button" id="bExport">Exportar copia</button>
-      <button type="button" id="bImport">Importar</button>
-      <input type="file" id="fileIn" accept=".json,application/json" hidden>
-    </div>
-    <div class="ghbox">
-      <span class="ptitle">Sincronizar con GitHub (rama main)</span>
-      <div class="ghgrid"><input id="ghOwner" placeholder="Usuario o cuenta" autocomplete="off"><input id="ghRepo" placeholder="Repositorio" autocomplete="off"></div>
-      <input id="ghToken" type="password" placeholder="Token de GitHub (solo se guarda en este dispositivo)" autocomplete="off">
-      <div class="row"><button type="button" id="ghSave" class="primary">Guardar conexión</button><button type="button" id="ghLoad">Cargar de GitHub</button><button type="button" id="ghForget">Quitar token</button></div>
-      <span class="ptitle">Acceso de administradores</span>
-      <span class="ghnote">Guarda el token cifrado con la palabra de acceso de administrador.</span>
-      <div class="row"><button type="button" id="ghPublish" class="primary">Publicar acceso</button><button type="button" id="ghRevoke">Quitar acceso</button></div>
-      <div id="ghStatus">Sin conexión a GitHub.</div>
-    </div>
-    </details>
-  </div>
+  <section class="sc con closed" id="conn" aria-label="Conexión y respaldo">
+    <button type="button" class="sc-head con-head" id="connHead" aria-expanded="false" aria-controls="connBody">
+      <span class="sc-title">Conexión y respaldo</span>
+      <span class="con-state" id="connState" data-k=""><i class="con-dot"></i><span id="connStateTxt">Revisando conexión…</span></span>
+      <span class="sc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="sc-body" id="connBody"><div class="sc-in"><div class="sc-pad">
+      <div class="con-tabs" role="tablist" aria-label="Tipo de conexión">
+        <button type="button" role="tab" id="tabFile" data-tab="file" aria-selected="true" aria-controls="cpFile">Archivo</button>
+        <button type="button" role="tab" id="tabGh" data-tab="gh" aria-selected="false" aria-controls="cpGh" tabindex="-1">GitHub</button>
+        <button type="button" role="tab" id="tabAcc" data-tab="acc" aria-selected="false" aria-controls="cpAcc" tabindex="-1">Acceso</button>
+      </div>
+
+      <div class="con-panel" id="cpFile" role="tabpanel" aria-labelledby="tabFile">
+        <p class="con-help">Guarda tus datos en un archivo de esta computadora. Se actualiza solo con cada cambio (requiere Chrome o Edge).</p>
+        <div class="con-actions">
+          <button type="button" id="bCreate" class="sb p">Crear archivo</button>
+          <button type="button" id="bOpen" class="sb">Abrir existente</button>
+          <button type="button" id="bReconn" class="sb" hidden>Reconectar archivo</button>
+        </div>
+        <div class="con-line"><i class="con-dot"></i><span id="fstatus">Sin archivo vinculado: los datos solo están en el navegador.</span></div>
+        <p class="con-sub">Copia manual</p>
+        <div class="con-actions">
+          <button type="button" id="bExport" class="sb">Exportar copia</button>
+          <button type="button" id="bImport" class="sb">Importar</button>
+          <input type="file" id="fileIn" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <div class="con-panel" id="cpGh" role="tabpanel" aria-labelledby="tabGh" hidden>
+        <p class="con-help">Publica el inventario en línea para verlo desde cualquier dispositivo. Los clientes solo pueden leerlo; solo quien tenga el token puede modificarlo.</p>
+        <div class="fld"><label for="ghOwner">Usuario o cuenta</label><input id="ghOwner" placeholder="ej. mi-usuario" autocomplete="off"></div>
+        <div class="fld"><label for="ghRepo">Repositorio</label><input id="ghRepo" placeholder="ej. bolis" autocomplete="off"></div>
+        <div class="fld"><label for="ghToken">Token de GitHub</label><input id="ghToken" type="password" placeholder="Pega aquí tu token" autocomplete="off"><small>Solo se guarda en este dispositivo. Se usa la rama main.</small></div>
+        <div class="con-actions">
+          <button type="button" id="ghSave" class="sb p">Guardar conexión</button>
+          <button type="button" id="ghLoad" class="sb">Cargar de GitHub</button>
+          <button type="button" id="ghForget" class="sb">Quitar token</button>
+        </div>
+      </div>
+
+      <div class="con-panel" id="cpAcc" role="tabpanel" aria-labelledby="tabAcc" hidden>
+        <p class="con-help">Permite que otros administradores entren solo con la palabra de acceso, sin escribir el token. El token se guarda cifrado en el archivo de datos. Primero guarda la conexión a GitHub.</p>
+        <div class="con-actions">
+          <button type="button" id="ghPublish" class="sb p">Publicar acceso</button>
+          <button type="button" id="ghRevoke" class="sb">Quitar acceso</button>
+        </div>
+      </div>
+
+      <div class="con-line" id="conGhLine" hidden><i class="con-dot"></i><span id="ghStatus">Sin conexión a GitHub.</span></div>
+    </div></div></div>
+  </section>
 
   <form class="glass add" id="form" onsubmit="return false">
     <p class="ptitle">Nuevo sabor</p>
@@ -2014,10 +2043,24 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     <p class="pnote">Se aplica a todos los bolis del mismo tipo. Los cambios se guardan al escribir.</p>
   </section>
 
-  <section class="glass pendbox" aria-label="Pendientes de pago">
-    <div class="pbh"><h3>Pendientes de pago</h3><div class="ptot"><small>Por cobrar</small><span id="pendTotal">$0</span></div></div>
-    <div class="pform"><input id="pendName" maxlength="40" autocomplete="off" placeholder="Nombre del cliente"><input id="pendAmount" type="number" min="0" step="1" inputmode="decimal" placeholder="$ Monto" title="Monto (opcional)"><button type="button" id="pendAdd" class="primary" title="Agregar cliente" aria-label="Agregar cliente">＋ Agregar</button></div>
-    <div id="pendList" class="pendlist"></div>
+  <section class="sc pn" id="pend" aria-label="Pendientes de pago">
+    <div class="pn-head">
+      <h3 class="sc-title pn-title" id="pendTitle">Pendientes de pago <span class="pn-badge" id="pendCount" data-n="0">0</span></h3>
+      <button type="button" class="sc-chev" id="pendToggle" aria-expanded="true" aria-controls="pendBody" aria-label="Contraer pendientes de pago" title="Contraer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="pn-total"><small>Por cobrar</small><b id="pendTotal">$0</b></div>
+    </div>
+    <div class="sc-body" id="pendBody"><div class="sc-in"><div class="sc-pad">
+      <div class="pn-add">
+        <p class="pn-add-t">Agregar cliente</p>
+        <input id="pendName" class="fld-i" maxlength="40" autocomplete="off" placeholder="Nombre del cliente" aria-label="Nombre del cliente">
+        <div class="pn-add-row">
+          <span class="pn-money"><b aria-hidden="true">$</b><input id="pendAmount" class="fld-i" type="number" min="0" step="1" inputmode="decimal" placeholder="Monto" aria-label="Monto pendiente, opcional"></span>
+          <button type="button" id="pendAdd" class="sb p" aria-label="Agregar cliente">Agregar</button>
+        </div>
+        <p class="pn-hint">También puedes dejar un pedido pendiente desde el carrito con “Dejar pendiente de pago”.</p>
+      </div>
+      <div id="pendList" class="pn-list"></div>
+    </div></div></div>
   </section>
 </aside>
 <section class="main">
@@ -2764,10 +2807,11 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     save(); render();
   }
   /* Pendientes: cada cliente es una fila con caché; solo se reconstruye la que cambió */
-  var pendCache = {}, pendEmpty = el("div", "pempty", "Nadie tiene pagos pendientes. ✓"), fitRaf = 0;
+  var pendCache = {}, pendEmpty = el("div", "pn-empty", "Nadie tiene pagos pendientes. ✓"), fitRaf = 0;
   function pendSig(pd){ return JSON.stringify([pd.customer, pd.t, pd.extra || 0, pd.total, pd.lines]); }
   /* La lista solo hace scroll cuando rebasa la altura de la lista de bolis */
   function fitPending(){
+    return; /* la altura de la lista ahora la controla el CSS */
     if(fitRaf) return;
     fitRaf = requestAnimationFrame(function(){
       fitRaf = 0;
@@ -2783,40 +2827,59 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
   if(window.ResizeObserver) new ResizeObserver(fitPending).observe(document.querySelector(".main"));
   addEventListener("resize", fitPending);
 
+  var pendOpen = {};
+  var PN_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  function pnStep(sign, label, fn){
+    var b = el("button", "st", sign); b.type = "button"; b.setAttribute("aria-label", label); b.onclick = fn; return b;
+  }
   function buildPendRow(pd){
     function cur(){ var i = pendIndex(pd.id); return i < 0 ? pd : pending[i]; }
-    var row = el("div", "pr");
-    var d = new Date(pd.t);
-    var hd = el("div", "phd");
-    var who = el("div", "pwho");
-    who.append(el("span", "pcu", pd.customer), el("span", "pda", isNaN(d) ? "" : d.toLocaleDateString("es-MX", {day: "numeric", month: "short"})));
-    hd.append(el("span", "pav", (pd.customer.trim().charAt(0) || "?").toUpperCase()), who, el("b", "pam", money(pd.total)));
-    var ls = el("div", "pls");
+    var nB = pd.lines.reduce(function(a, x){ return a + x.qty; }, 0);
+    var isOpen = !!pendOpen[pd.id];
+    var row = el("article", "pn-row" + (isOpen ? " open" : ""));
+    var d = new Date(pd.t), bits = [];
+    if(!isNaN(d)) bits.push(d.toLocaleDateString("es-MX", {day: "numeric", month: "short"}));
+    if(nB) bits.push(nB + (nB === 1 ? " boli" : " bolis"));
+    if(pd.extra > 0) bits.push(money(pd.extra) + " libre");
+    var who = el("div", "pn-who");
+    who.append(el("b", "pn-name", pd.customer), el("span", "pn-meta", bits.join(" · ")));
+    var top = el("div", "pn-top");
+    top.append(el("span", "pn-av", (pd.customer.trim().charAt(0) || "?").toUpperCase()), who, el("b", "pn-amt", money(pd.total)));
+
+    var acts = el("div", "pn-acts");
+    var ok = el("button", "sb p pn-pay", "✓ Marcar pagado"); ok.type = "button"; ok.disabled = !(pd.total > 0);
+    ok.title = "Marcar como pagado"; ok.onclick = function(){ payPending(pd.id); };
+    var det = el("button", "sb pn-det"); det.type = "button"; det.innerHTML = "Detalle " + PN_CHEV;
+    det.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    det.onclick = function(){
+      var o = !row.classList.contains("open");
+      row.classList.toggle("open", o); pendOpen[pd.id] = o; det.setAttribute("aria-expanded", o ? "true" : "false");
+    };
+    var back = el("button", "sb pn-rm", pd.lines.length ? "Devolver" : "Quitar"); back.type = "button";
+    back.title = pd.lines.length ? "Devolver los bolis al inventario y quitar este pendiente" : "Quitar de pendientes";
+    back.onclick = function(){ returnPending(pd.id); };
+    acts.append(ok, det, back);
+
+    var ls = el("div", "pn-lines");
     pd.lines.forEach(function(l, li){
-      var r = el("div", "pl");
-      var m = el("button", "", "−"); m.type = "button"; m.setAttribute("aria-label", "Quitar uno de " + l.name);
-      m.onclick = function(){ adjustPending(pd.id, li, -1); };
-      var pl = el("button", "", "+"); pl.type = "button"; pl.setAttribute("aria-label", "Agregar uno de " + l.name);
-      pl.onclick = function(){ adjustPending(pd.id, li, 1); };
-      var q = el("div", "plq"); q.append(m, el("span", "", String(l.qty)), pl);
-      r.append(el("i", "pbr " + l.type), el("span", "pln", l.name), q, el("span", "pls2", money(l.qty * l.price)));
-      ls.appendChild(r);
+      var line = el("div", "pn-line");
+      var nm = el("span", "pn-ln"); nm.append(el("i", "pn-tp " + l.type), el("span", "", l.name));
+      var ctl = el("div", "pn-ctl");
+      ctl.append(pnStep("−", "Quitar uno de " + l.name, function(){ adjustPending(pd.id, li, -1); }), el("span", "pn-q", String(l.qty)),
+        pnStep("+", "Agregar uno de " + l.name, function(){ adjustPending(pd.id, li, 1); }), el("span", "pn-sub", money(l.qty * l.price)));
+      line.append(nm, ctl); ls.appendChild(line);
     });
-    var xr = el("div", "pl pex");
-    var xm = el("button", "", "−"); xm.type = "button"; xm.setAttribute("aria-label", "Restar 5 pesos");
-    xm.onclick = function(){ setExtra(pd.id, (cur().extra || 0) - 5); };
-    var xi = el("input"); xi.type = "number"; xi.min = "0"; xi.step = "1"; xi.value = pd.extra || 0; xi.setAttribute("aria-label", "Monto sin detallar de " + pd.customer);
-    xi.onchange = function(){ setExtra(pd.id, xi.value); };
-    var xp = el("button", "", "+"); xp.type = "button"; xp.setAttribute("aria-label", "Sumar 5 pesos");
-    xp.onclick = function(){ setExtra(pd.id, (cur().extra || 0) + 5); };
-    var xq = el("div", "pexq"); xq.append(xm, xi, xp);
-    xr.append(el("i", "pbr gold"), el("span", "pln", "Monto libre ($)"), xq);
-    ls.appendChild(xr);
-    var acts = el("div", "pa");
-    var ok = el("button", "primary", "✓ Pagado"); ok.type = "button"; ok.title = "Marcar como pagado"; ok.setAttribute("aria-label", "Marcar como pagado"); ok.disabled = !(pd.total > 0); ok.onclick = function(){ payPending(pd.id); };
-    var back = el("button", "ghostbtn", pd.lines.length ? "↩ Devolver" : "✕ Quitar"); back.type = "button"; back.title = pd.lines.length ? "Devolver al inventario" : "Quitar de pendientes"; back.setAttribute("aria-label", back.title); back.onclick = function(){ returnPending(pd.id); };
-    acts.append(ok, back);
-    row.append(hd, ls, acts);
+    var fl = el("div", "pn-line pn-free");
+    var fn = el("span", "pn-ln"); fn.append(el("i", "pn-tp libre"), el("span", "", "Monto libre ($)"));
+    var xi = el("input", "pn-fi"); xi.type = "number"; xi.min = "0"; xi.step = "1"; xi.value = pd.extra || 0;
+    xi.setAttribute("aria-label", "Monto libre de " + pd.customer); xi.onchange = function(){ setExtra(pd.id, xi.value); };
+    var fc = el("div", "pn-ctl");
+    fc.append(pnStep("−", "Restar 5 pesos", function(){ setExtra(pd.id, (cur().extra || 0) - 5); }), xi,
+      pnStep("+", "Sumar 5 pesos", function(){ setExtra(pd.id, (cur().extra || 0) + 5); }));
+    fl.append(fn, fc); ls.appendChild(fl);
+    var din = el("div", "pn-detail-in"); din.appendChild(ls);
+    var dt = el("div", "pn-detail"); dt.appendChild(din);
+    row.append(top, acts, dt);
     return row;
   }
   function renderPending(){
@@ -2833,7 +2896,7 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     for(var i = 0; same && i < nodes.length; i++) if(kids[i] !== nodes[i]) same = false;
     if(!same) box.replaceChildren.apply(box, nodes);
     $("pendTotal").textContent = money(tot);
-    fitPending();
+    var pc = $("pendCount"); if(pc){ pc.textContent = pending.length; pc.setAttribute("data-n", pending.length); }
   }
 
   /* ---------- Sincronización con GitHub (rama main) ---------- */
@@ -2880,7 +2943,7 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
   }
   function ghFill(){
     $("ghOwner").value = GH.owner; $("ghRepo").value = GH.repo; $("ghToken").value = "";
-    $("ghToken").placeholder = GH.token ? "Token guardado en este dispositivo (déjalo vacío para conservarlo)" : "Token de GitHub (solo se guarda en este dispositivo)";
+    $("ghToken").placeholder = GH.token ? "Token guardado (déjalo vacío para conservarlo)" : "Pega aquí tu token";
   }
   function ghHasToken(){ return !!(GH.token && GH.owner && GH.repo); }
   function canWrite(){ return !!fileHandle || ghHasToken(); }
@@ -4308,80 +4371,212 @@ body:is([data-mode="user"],[data-mode="shakes"],[data-mode="promo"],[data-mode="
 body:is([data-mode="user"],[data-mode="shakes"],[data-mode="promo"],[data-mode="admin"])[data-mode] .hero .stext.right .tagline{font-size:clamp(1.6rem,9vw,2.4rem) !important}
 }
 </style>
-<style id="pend-collapse">
-/* ---------- Pendientes de pago: retráctil y adaptable ---------- */
-.pendbox .pbh{align-items:center !important;gap:12px !important}
-.pendbox .pbh h3{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere;cursor:pointer;user-select:none}
-.pendbox .pcount{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px !important;font-family:var(--sans);font-size:.62rem;letter-spacing:0;font-weight:600;
-  color:rgb(var(--c101));background:linear-gradient(135deg,rgb(var(--c99)),rgb(var(--c100)))}
-.pendbox .pcount[data-n="0"]{display:none}
-.pendbox .ptoggle{flex:none;width:38px;height:38px;min-width:0;padding:0;display:grid;place-items:center;border-radius:50% !important;aspect-ratio:1/1;
-  border:1px solid rgba(var(--c163),.28) !important;background:rgba(255,255,255,.05) !important;color:rgb(var(--c168));
-  transition:color .3s ease,border-color .3s ease,background .3s ease,transform .12s}
-.pendbox .ptoggle:hover{color:#fff;border-color:rgb(var(--c167)) !important;background:rgba(var(--c164),.28) !important}
-.pendbox .ptoggle svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
-.pendbox.closed .ptoggle svg{transform:rotate(-90deg)}
-.pendbox .pbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--ease)}
-.pendbox .pin{min-height:0;overflow:hidden;min-width:0}
-.pendbox.closed .pbody{grid-template-rows:0fr}
-.pendbox.closed .pin{visibility:hidden;transition:visibility 0s .55s}
-.pendbox.closed .pbh{margin-bottom:0 !important;padding-bottom:0 !important;border-bottom-color:transparent !important}
-.pendbox .pin{padding-bottom:2px}
+<style id="sc-ui">
+/* ================= Panel lateral rediseñado: Conexión y respaldo · Pendientes de pago ================= */
+.sc{position:relative;display:block;min-width:0;max-width:100%;overflow:hidden;
+  border-radius:22px !important;border:1px solid rgba(var(--c75),.16);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 45%),rgb(var(--c120));
+  box-shadow:0 18px 40px -26px #000}
+.sc{text-align:left}
+.sc *{box-sizing:border-box}
+.sc-title{margin:0;font-family:var(--serif);font-weight:700;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;color:rgb(var(--c95));overflow-wrap:break-word}
 
-/* contenido siempre dentro de la tarjeta */
-.pendbox,.pendbox *{min-width:0}
-.pendbox .pl{grid-template-columns:6px minmax(0,1fr) auto auto !important}
-.pendbox .pex{grid-template-columns:6px minmax(0,1fr) auto !important}
-.pendbox .pls2{min-width:48px;white-space:nowrap}
-.pendbox .pa{flex-wrap:wrap}
-.pendbox .pa button{flex:1 1 120px}
-.pendbox .pexq input{width:64px}
+/* encabezado */
+.sc-chev{flex:none;display:grid;place-items:center;width:38px;height:38px;min-width:0;min-height:0;padding:0;
+  border-radius:50% !important;border:1px solid rgba(var(--c163),.28);background:rgba(255,255,255,.05);color:rgb(var(--c168));cursor:pointer;
+  transition:color .3s ease,border-color .3s ease,background .3s ease}
+.sc-chev svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
+.sc.closed .sc-chev svg{transform:rotate(-90deg)}
+.sc .sc-chev:hover:not(:disabled){color:#fff;border-color:rgb(var(--c167));background:rgba(var(--c164),.28);transform:none}
+button.sc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t c" "s c";align-items:center;gap:6px 14px;width:100%;
+  padding:20px 22px;border:0;border-radius:0 !important;background:none;color:inherit;text-align:left;text-transform:none;letter-spacing:normal;font-size:1rem;font-weight:400;min-height:0;cursor:pointer}
+button.sc-head:hover:not(:disabled){background:rgba(255,255,255,.03);transform:none}
+button.sc-head .sc-title{grid-area:t}
+button.sc-head .con-state{grid-area:s}
+button.sc-head .sc-chev{grid-area:c}
+button.sc-head:hover .sc-chev{color:#fff;border-color:rgb(var(--c167));background:rgba(var(--c164),.28)}
+
+/* cuerpo plegable */
+.sc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s var(--ease)}
+.sc.closed .sc-body{grid-template-rows:0fr}
+.sc-in{min-height:0;min-width:0;overflow:hidden}
+.sc.closed .sc-in{visibility:hidden;transition:visibility 0s .55s}
+.sc-pad{padding:18px 22px 22px;border-top:1px solid rgba(var(--c172),.12)}
+
+/* botones y campos del panel */
+.sc .sb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:0;height:44px;padding:0 18px;
+  border-radius:999px !important;border:1px solid rgba(var(--c163),.3);background:rgba(255,255,255,.05);color:rgb(var(--c168));
+  font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;text-align:center;cursor:pointer;
+  transition:color .3s ease,border-color .3s ease,background .3s ease,filter .3s ease}
+.sc .sb:hover:not(:disabled){color:#fff;border-color:rgb(var(--c167));background:rgba(var(--c164),.26);transform:none}
+.sc .sb.p{border-color:transparent;color:#fff;background:linear-gradient(135deg,rgb(var(--c169)),rgb(var(--c170)))}
+.sc .sb.p:hover:not(:disabled){border-color:transparent;background:linear-gradient(135deg,rgb(var(--c169)),rgb(var(--c170)));filter:brightness(1.14)}
+.sc .sb:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.sc .sb svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease)}
+.sc input.fld-i,.sc .fld input,.sc input.pn-fi{width:100%;min-width:0;height:46px;padding:0 18px !important;border-radius:999px !important;
+  border:1px solid rgba(var(--c163),.28) !important;background:rgba(0,0,0,.35) !important;color:rgb(var(--c95));font-size:.9rem;letter-spacing:.02em;
+  transition:border-color .3s ease,box-shadow .3s ease}
+.sc input::placeholder{color:rgb(var(--c165));letter-spacing:.02em}
+.sc input.fld-i:focus,.sc .fld input:focus,.sc input.pn-fi:focus{border-color:rgb(var(--c167)) !important;box-shadow:0 0 0 3px rgba(var(--c164),.28)}
+
+/* ---- Conexión ---- */
+.con-state{display:flex;align-items:flex-start;gap:8px;min-width:0;font-size:.78rem;line-height:1.4;letter-spacing:.02em;color:rgb(var(--c96))}
+.con-state>span{min-width:0;overflow-wrap:anywhere}
+.con-dot{flex:none;display:block;width:8px;height:8px;margin-top:.42em;border-radius:50% !important;background:#8b8794}
+.con-state[data-k="g"] .con-dot{background:#5fcf9d;box-shadow:0 0 8px rgba(95,207,157,.7)}
+.con-state[data-k="w"] .con-dot{background:#f0c15a;box-shadow:0 0 8px rgba(240,193,90,.6)}
+.con-state[data-k="e"] .con-dot{background:#ef6a5e;box-shadow:0 0 8px rgba(239,106,94,.6)}
+.con-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:18px;border-radius:999px !important;
+  background:rgba(255,255,255,.05);border:1px solid rgba(var(--c163),.22)}
+.con-tabs button{height:42px;min-width:0;min-height:0;padding:0 6px;border:0;border-radius:999px !important;background:transparent;color:rgb(var(--c168));
+  font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  transition:color .3s ease,background .3s ease}
+.con-tabs button:hover:not(:disabled){background:rgba(255,255,255,.08);color:#fff;transform:none}
+.con-tabs button[aria-selected="true"],.con-tabs button[aria-selected="true"]:hover:not(:disabled){color:#fff;background:linear-gradient(135deg,rgb(var(--c169)),rgb(var(--c170)));box-shadow:0 6px 16px -8px rgba(var(--c170),.9)}
+.con-help{margin:0 0 16px;font-size:.82rem;line-height:1.6;color:rgb(var(--c96));text-transform:none;letter-spacing:.01em}
+.fld{display:grid;gap:7px;margin:0 0 12px}
+.fld label{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--c131))}
+.fld small{font-size:.72rem;line-height:1.45;color:rgb(var(--c52))}
+.con-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.con-actions .sb{flex:1 1 150px}
+.con-sub{margin:22px 0 8px;padding-top:18px;border-top:1px solid rgba(var(--c172),.12);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:rgb(var(--c131))}
+.con-line{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:16px !important;background:rgba(255,255,255,.04);
+  font-size:.8rem;line-height:1.5;color:rgb(var(--c96))}
+.con-line span{min-width:0;overflow-wrap:anywhere}
+.con-line:has(.ok) .con-dot{background:#5fcf9d}
+.con-line #fstatus,.con-line #ghStatus{min-height:0;font-size:inherit;color:inherit}
+.con-line #fstatus.ok,.con-line #ghStatus.ok{color:rgb(var(--c95))}
+
+/* ---- Pendientes de pago ---- */
+.pn-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:20px 22px 18px}
+.pn-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;cursor:pointer;user-select:none}
+.pn-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px !important;
+  font-family:var(--sans);font-size:.64rem;font-weight:700;letter-spacing:0;color:rgb(var(--c101));background:linear-gradient(135deg,rgb(var(--c99)),rgb(var(--c100)))}
+.pn-badge[data-n="0"]{display:none}
+.pn-total{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.pn-total small{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgb(var(--c131))}
+.pn-total #pendTotal{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,8vw,2.4rem);line-height:1;color:rgb(var(--c174))}
+.sc.pn.closed .pn-head{padding-bottom:20px}
+
+.pn-add{display:grid;gap:10px;padding:16px;margin-bottom:18px;border-radius:18px !important;background:rgba(255,255,255,.035);border:1px dashed rgba(var(--c172),.22)}
+.pn-add-t{margin:0;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:rgb(var(--c131))}
+.pn-add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.pn-add-row .sb{padding:0 20px}
+.pn-money{position:relative;display:block;min-width:0}
+.pn-money b{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-family:var(--serif);color:rgb(var(--c103));pointer-events:none}
+.sc .pn-money input.fld-i{padding-left:34px !important}
+.pn-hint{margin:0;font-size:.74rem;line-height:1.5;color:rgb(var(--c52))}
+
+.pn-list{display:flex;flex-direction:column;gap:12px;min-width:0;max-height:min(62vh,640px);overflow-y:auto;overscroll-behavior:contain;
+  margin:0 -4px;padding:2px 4px;scrollbar-width:thin;scrollbar-color:rgba(var(--c75),.35) transparent}
+.pn-empty{padding:26px 16px;text-align:center;border:1px dashed rgba(var(--c172),.2);border-radius:18px !important;color:rgb(var(--c165));font-size:.88rem}
+
+.pn-row{container-type:inline-size;min-width:0;padding:14px;border-radius:18px !important;border:1px solid rgba(var(--c172),.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+.pn-top{display:flex;align-items:center;gap:12px;min-width:0}
+.pn-av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50% !important;font-family:var(--serif);font-weight:700;font-size:1.05rem;color:#fff;
+  background:linear-gradient(135deg,rgb(var(--c169)),rgb(var(--c170)))}
+.pn-who{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pn-name{font-family:var(--serif);font-weight:700;font-size:1.05rem;line-height:1.2;color:rgb(var(--c95));overflow-wrap:break-word}
+.pn-meta{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;color:rgb(var(--c52))}
+.pn-amt{flex:none;font-family:var(--serif);font-weight:700;font-size:1.3rem;white-space:nowrap;color:rgb(var(--c174))}
+.pn-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.pn-acts .pn-pay{grid-column:1/-1}
+.pn-row.open .pn-det svg{transform:rotate(180deg)}
+@container (min-width:400px){
+  .pn-acts{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+  .pn-acts .pn-pay{grid-column:auto}
+}
+.pn-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.pn-row.open .pn-detail{grid-template-rows:1fr}
+.pn-detail-in{min-height:0;min-width:0;overflow:hidden}
+.pn-row:not(.open) .pn-detail-in{visibility:hidden;transition:visibility 0s .45s}
+.pn-lines{display:flex;flex-direction:column;margin-top:14px;padding:4px 12px;border-radius:14px !important;background:rgba(var(--c175),.55)}
+.pn-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px dashed rgba(var(--c172),.16)}
+.pn-line:first-child{border-top:0}
+.pn-ln{flex:1 1 130px;min-width:0;display:flex;align-items:center;gap:10px;font-size:.88rem;line-height:1.3;color:rgb(var(--c176));overflow-wrap:break-word}
+.pn-ln span{min-width:0}
+.pn-tp{flex:none;width:6px;height:20px;border-radius:3px !important;background:rgb(var(--c127))}
+.pn-tp.leche{background:rgb(var(--c128))}
+.pn-tp.libre{background:rgb(var(--c61))}
+.pn-ctl{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin-left:auto}
+.sc .st{flex:none;display:grid;place-items:center;width:36px;height:36px;min-width:0;min-height:0;padding:0;border-radius:50% !important;
+  border:1px solid rgba(var(--c163),.28);background:rgba(255,255,255,.06);color:rgb(var(--c55));font-size:1.05rem;line-height:1;letter-spacing:0;cursor:pointer;
+  transition:color .3s ease,border-color .3s ease,background .3s ease}
+.sc .st:hover:not(:disabled){color:#fff;border-color:rgb(var(--c167));background:rgba(var(--c164),.28);transform:none}
+.pn-q{min-width:22px;text-align:center;font-weight:600;color:rgb(var(--c95))}
+.pn-sub{min-width:54px;text-align:right;font-size:.8rem;white-space:nowrap;color:rgb(var(--c177))}
+.sc input.pn-fi{width:84px;height:36px;padding:0 8px !important;text-align:center;font-size:.85rem}
+
+/* ---- Adaptación ---- */
+@media (max-width:1100px){
+  .side > .con,.side > .pn,.side > .add{grid-column:1/-1}
+}
+@media (max-width:1000px){.pn-list{max-height:none;overflow:visible;margin:0;padding:0}}
 @media (max-width:480px){
-  .pendbox{padding:20px 16px !important}
-  .pendbox #pendTotal{font-size:1.5rem}
-  .pendbox .pform{padding:12px !important}
-  .pendbox .pr{padding:14px !important}
-  .pendbox .pam{font-size:1.2rem}
-  .pendbox .pl{grid-template-columns:6px minmax(0,1fr) auto !important;row-gap:4px !important}
-  .pendbox .pl .pls2{grid-column:2/-1;text-align:right}
-  .pendbox .pex .pexq{grid-column:3}
+  button.sc-head{padding:18px 16px}
+  .sc-pad{padding:16px 16px 18px}
+  .pn-head{padding:18px 16px 16px}
+  .sc-title{letter-spacing:.14em;font-size:.88rem}
+  .pn-row{padding:12px}
+  .pn-add{padding:14px}
+  .con-tabs button{letter-spacing:.1em}
 }
-@media (max-width:380px){
-  .pendbox .pform{grid-template-columns:minmax(0,1fr) !important}
-  .pendbox .pform button{width:100%}
-  .pendbox .pbh h3{letter-spacing:.14em !important;font-size:.9rem !important}
+@media (max-width:360px){
+  .pn-add-row{grid-template-columns:minmax(0,1fr)}
+  .pn-amt{font-size:1.1rem}
+  .con-actions .sb{flex-basis:100%}
 }
-@media (prefers-reduced-motion: reduce){.pendbox .pbody,.pendbox .ptoggle svg{transition:none}}
+@media (prefers-reduced-motion: reduce){.sc-body,.pn-detail,.sc-chev svg,.sc .sb svg{transition:none}}
 </style>
 <script>
+/* Conexión y Pendientes: tarjetas plegables, pestañas y estado resumido */
 (function(){
-  var box=document.querySelector(".pendbox"); if(!box) return;
-  var head=box.querySelector(".pbh"), form=box.querySelector(".pform"), list=document.getElementById("pendList"), h3=head&&head.querySelector("h3");
-  if(!head||!form||!list||!h3) return;
-  var body=document.createElement("div"), inner=document.createElement("div");
-  body.className="pbody"; body.id="pendBody"; inner.className="pin";
-  box.insertBefore(body,form); body.appendChild(inner); inner.appendChild(form); inner.appendChild(list);
-  var btn=document.createElement("button"); btn.type="button"; btn.className="ptoggle";
-  btn.setAttribute("aria-controls","pendBody");
-  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  head.appendChild(btn);
-  var cnt=document.createElement("span"); cnt.className="pcount"; cnt.setAttribute("data-n","0"); h3.appendChild(cnt);
-  var K="bolis:pendopen:v1";
-  function set(open,save){
-    box.classList.toggle("closed",!open);
-    btn.setAttribute("aria-expanded",open?"true":"false");
-    btn.setAttribute("aria-label",open?"Contraer pendientes de pago":"Expandir pendientes de pago");
-    btn.title=open?"Contraer":"Expandir";
-    if(save){ try{localStorage.setItem(K,open?"1":"0");}catch(e){} }
-    setTimeout(function(){ window.dispatchEvent(new Event("resize")); },600);
+  var K="bolis:sc:v1", st={conn:false,pend:true};
+  try{ var v=JSON.parse(localStorage.getItem(K)||"null"); if(v){ if(typeof v.conn==="boolean") st.conn=v.conn; if(typeof v.pend==="boolean") st.pend=v.pend; } }catch(e){}
+  function fold(id,key,toggles,labels){
+    var card=document.getElementById(id); if(!card) return;
+    function set(open,save){
+      card.classList.toggle("closed",!open);
+      toggles.forEach(function(t){
+        if(!t) return; t.setAttribute("aria-expanded",open?"true":"false");
+        if(labels&&t===labels.btn){ t.setAttribute("aria-label",open?labels.close:labels.open); t.title=open?"Contraer":"Expandir"; }
+      });
+      if(save){ st[key]=open; try{localStorage.setItem(K,JSON.stringify(st));}catch(e){} }
+    }
+    toggles.forEach(function(t){ if(t) t.addEventListener("click",function(e){ e.stopPropagation(); set(card.classList.contains("closed"),true); }); });
+    set(st[key],false);
   }
-  var saved=null; try{saved=localStorage.getItem(K);}catch(e){}
-  set(saved!=="0",false);
-  function toggle(){ set(box.classList.contains("closed"),true); }
-  btn.addEventListener("click",function(e){ e.stopPropagation(); toggle(); });
-  h3.addEventListener("click",toggle);
-  function count(){ var n=list.querySelectorAll(".pr").length; cnt.textContent=n; cnt.setAttribute("data-n",n); }
-  new MutationObserver(count).observe(list,{childList:true}); count();
+  fold("conn","conn",[document.getElementById("connHead")]);
+  var pb=document.getElementById("pendToggle");
+  fold("pend","pend",[pb,document.getElementById("pendTitle")],{btn:pb,open:"Expandir pendientes de pago",close:"Contraer pendientes de pago"});
+
+  /* pestañas de conexión */
+  var tabs=[].slice.call(document.querySelectorAll(".con-tabs [role=tab]")), ghLine=document.getElementById("conGhLine");
+  function pick(t){
+    tabs.forEach(function(b){
+      var on=b===t; b.setAttribute("aria-selected",on?"true":"false"); b.tabIndex=on?0:-1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden=!on;
+    });
+    if(ghLine) ghLine.hidden=(t.getAttribute("data-tab")==="file");
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener("click",function(){ pick(b); });
+    b.addEventListener("keydown",function(e){
+      var n=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(!n) return;
+      var t=tabs[(i+n+tabs.length)%tabs.length]; pick(t); t.focus(); e.preventDefault();
+    });
+  });
+
+  /* estado resumido en el encabezado (copia del indicador de sincronización) */
+  var chip=document.getElementById("syncChip"), box=document.getElementById("connState"), tx=document.getElementById("connStateTxt");
+  function mirror(){
+    if(!chip||!box||!tx) return;
+    var t=(chip.textContent||"").trim(); tx.textContent=t||"Sin conexión configurada";
+    var m=(chip.className||"").match(/(?:^|\s)([gwe])(?:\s|$)/); box.setAttribute("data-k",m?m[1]:"");
+  }
+  if(chip) new MutationObserver(mirror).observe(chip,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["class"]});
+  mirror();
 })();
 </script>
 </body>
