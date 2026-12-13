@@ -10,14 +10,11 @@
 <title>Boli Island · Inventario</title>
 <script>
 /* Tema guardado: se aplica antes de pintar la página */
-(function(){var t="original";try{var v=localStorage.getItem("bolis:skin:v1");if(v==="original"||v==="azul"||v==="lavanda"||v==="blanco"||v==="boli")t=v;}catch(e){}document.documentElement.setAttribute("data-skin",t);})();
+(function(){document.documentElement.setAttribute("data-skin","boli");var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);}m.setAttribute("content","#080a26");})();
 </script>
 <style>
 /* ---------- Temas: original (café y dorado, fondo negro, por defecto) · azul oscuro · lavanda · blanco · Boli Gourmet (marino, rosa neón, cian y mango) ---------- */
 :root{--c1:156,114,225;--c2:118,71,193;--c3:27,13,45;--c4:33,14,54;--c5:156,131,197;--c6:135,102,189;--c7:114,66,184;--c8:147,103,216;--c9:118,71,193;--c10:16,7,26;--c11:20,8,33;--c12:5,1,9;--c13:16,7,26;--c14:13,5,22;--c15:10,3,17;--c16:46,3,107;--c17:18,7,30;--c18:156,114,225;--c19:184,143,239;--c20:207,192,232;--c21:132,85,205;--c22:136,82,205;--c23:14,7,25;--c24:36,16,64;--c25:14,5,22;--c26:10,7,14;--c27:18,11,27;--c28:34,23,51;--c29:189,177,209;--c30:17,11,24;--c31:44,29,64;--c32:43,28,64;--c33:21,14,31;--c34:51,35,74;--c35:31,20,46;--c36:65,37,104;--c37:139,107,193;--c38:119,82,180;--c39:52,28,86;--c40:65,36,106;--c41:43,26,66;--c42:217,200,240;--c43:182,159,220;--c44:26,17,39;--c45:36,24,54;--c46:15,10,23;--c47:36,24,53;--c48:146,129,173;--c49:26,17,39;--c50:158,131,197;--c51:31,20,47;--c52:160,147,181;--c53:228,217,245;--c54:177,162,203;--c55:228,218,245;--c56:202,186,229;--c57:181,165,209;--c58:231,222,246;--c59:127,102,168;--c60:147,125,182;--c61:167,130,230;--c62:95,196,232;--c63:22,15,32;--c64:25,17,36;--c65:33,22,49;--c66:171,148,209;--c67:208,191,236;--c68:63,159,196;--c69:143,220,245;--c70:195,174,226;--c71:227,213,247;--c72:222,208,245;--c73:207,186,241;--c74:176,163,199;--c75:180,156,219;--c76:14,6,24;--c77:14,6,24;--c78:14,6,24;--c79:232,221,248;--c80:190,167,222;--c81:109,61,190;--c82:190,168,225;--c83:36,16,64;--c84:228,215,247;--c85:186,158,227;--c86:219,202,244;--c87:175,144,219;--c88:14,6,24;--c89:217,198,244;--c90:14,6,24;--c91:14,6,24;--c92:192,166,230;--c93:39,26,58;--c94:221,204,245;--c95:231,221,248;--c96:184,170,208;--c97:190,169,225;--c98:205,184,240;--c99:197,172,238;--c100:154,124,206;--c101:17,9,28;--c102:210,190,242;--c103:190,166,230;--c104:215,198,244;--c105:14,6,24;--c106:227,215,247;--c107:184,158,227;--c108:22,15,32;--c109:14,6,24;--c110:14,6,24;--c111:14,6,24;--c112:175,152,214;--c113:215,199,241;--c114:193,172,228;--c115:14,6,24;--c116:4,2,6;--c117:200,186,222;--c118:217,205,238;--c119:119,84,177;--c120:14,6,24;--c121:218,202,244;--c122:173,144,219;--c123:231,221,248;--c124:14,6,24;--c125:14,6,24;--c126:191,178,213;--c127:180,156,219;--c128:229,218,245;--c129:215,200,240;--c130:7,4,10;--c131:200,187,221;--c132:177,164,198;--c133:24,19,31;--c134:9,8,9;--c135:201,194,212;--c136:182,156,219;--c137:138,102,189;--c138:204,186,229;--c139:208,191,237;--c140:160,124,219;--c141:207,189,237;--c142:234,225,248;--c143:236,227,250;--c144:224,211,245;--c145:205,184,239;--c146:246,242,253;--c147:231,221,248;--c148:185,158,230;--c149:207,187,241;--c150:219,203,244;--c151:163,133,213;--c152:137,120,166;--c153:8,6,11;--c154:189,177,210;--c155:22,15,32;--c156:196,172,236;--c157:186,161,228;--c158:228,216,247;--c159:229,217,246;--c160:182,156,219;--c161:228,217,246;--c162:243,237,252;--c163:202,186,229;--c164:156,131,197;--c165:189,177,209;--c166:182,158,223;--c167:195,171,235;--c168:216,207,231;--c169:127,92,187;--c170:163,135,211;--c171:231,217,251;--c172:205,184,240;--c173:171,157,195;--c174:208,191,236;--c175:13,5,22;--c176:228,218,245;--c177:200,187,221}
-:root[data-skin="azul"]{--c1:37,99,235;--c2:30,58,138;--c3:10,19,48;--c4:10,18,58;--c5:70,113,187;--c6:50,89,156;--c7:30,40,120;--c8:29,78,216;--c9:30,58,138;--c10:5,10,28;--c11:6,10,35;--c12:0,0,10;--c13:5,10,28;--c14:3,8,24;--c15:2,4,18;--c16:0,40,110;--c17:5,8,32;--c18:37,99,235;--c19:168,85,247;--c20:159,185,231;--c21:30,64,175;--c22:107,33,168;--c23:5,13,27;--c24:12,33,68;--c25:4,7,24;--c26:6,9,15;--c27:10,17,28;--c28:20,33,54;--c29:141,162,197;--c30:10,15,25;--c31:26,41,67;--c32:25,40,67;--c33:12,20,33;--c34:34,49,75;--c35:18,29,48;--c36:35,61,106;--c37:52,94,167;--c38:41,72,125;--c39:26,49,88;--c40:34,61,108;--c41:22,40,70;--c42:171,177,242;--c43:109,149,218;--c44:15,25,41;--c45:21,34,57;--c46:9,15,24;--c47:21,34,56;--c48:81,103,140;--c49:15,25,41;--c50:70,80,187;--c51:18,29,49;--c52:98,121,160;--c53:197,215,246;--c54:117,144,191;--c55:214,227,249;--c56:150,179,228;--c57:121,150,200;--c58:205,220,247;--c59:57,80,120;--c60:73,103,155;--c61:62,127,239;--c62:95,196,232;--c63:13,21,34;--c64:15,23,38;--c65:20,31,51;--c66:94,134,203;--c67:157,187,238;--c68:63,159,196;--c69:143,220,245;--c70:133,141,224;--c71:191,195,250;--c72:182,207,249;--c73:149,184,246;--c74:120,143,184;--c75:105,146,218;--c76:4,10,26;--c77:4,10,26;--c78:4,10,26;--c79:203,207,251;--c80:123,131,220;--c81:26,62,124;--c82:123,160,225;--c83:12,33,68;--c84:211,214,251;--c85:107,117,229;--c86:173,179,248;--c87:87,98,220;--c88:4,10,26;--c89:167,174,248;--c90:4,10,26;--c91:4,10,26;--c92:118,128,233;--c93:23,37,61;--c94:176,182,249;--c95:217,230,252;--c96:129,154,197;--c97:125,161,224;--c98:146,182,245;--c99:127,170,245;--c100:56,110,203;--c101:7,15,30;--c102:155,189,247;--c103:118,160,233;--c104:167,197,248;--c105:4,10,26;--c106:211,226,251;--c107:107,152,229;--c108:13,20,33;--c109:4,10,26;--c110:4,10,26;--c111:4,10,26;--c112:100,140,210;--c113:169,197,244;--c114:128,165,229;--c115:4,10,26;--c116:2,4,6;--c117:152,176,217;--c118:180,201,237;--c119:43,72,121;--c120:4,10,26;--c121:173,200,248;--c122:87,136,220;--c123:203,221,251;--c124:4,10,26;--c125:4,10,26;--c126:141,164,204;--c127:105,146,218;--c128:214,217,249;--c129:171,197,242;--c130:4,6,10;--c131:155,177,214;--c132:121,144,183;--c133:18,23,32;--c134:8,8,9;--c135:166,178,199;--c136:105,114,218;--c137:50,59,156;--c138:150,157,228;--c139:157,187,239;--c140:55,117,224;--c141:154,185,239;--c142:221,223,252;--c143:224,235,253;--c144:186,209,249;--c145:146,182,243;--c146:241,246,254;--c147:217,230,252;--c148:107,154,234;--c149:150,185,246;--c150:175,202,248;--c151:69,122,213;--c152:74,93,125;--c153:5,7,12;--c154:141,162,198;--c155:13,21,34;--c156:127,169,241;--c157:111,155,231;--c158:212,226,251;--c159:197,202,248;--c160:105,114,218;--c161:197,216,248;--c162:234,241,255;--c163:150,179,228;--c164:70,113,187;--c165:141,162,197;--c166:107,149,224;--c167:126,166,240;--c168:183,198,227;--c169:44,79,144;--c170:74,123,208;--c171:196,204,255;--c172:146,182,245;--c173:111,136,180;--c174:157,187,238;--c175:3,8,24;--c176:214,227,249;--c177:155,176,214}
-:root[data-skin="original"]{--c1:59,130,246;--c2:236,72,153;--c3:30,58,138;--c4:10,18,58;--c5:166,124,91;--c6:138,98,68;--c7:30,40,120;--c8:29,78,216;--c9:122,47,47;--c10:11,18,53;--c11:6,10,35;--c12:0,0,10;--c13:0,0,0;--c14:0,0,0;--c15:2,4,18;--c16:0,40,110;--c17:5,8,32;--c18:37,99,235;--c19:168,85,247;--c20:220,200,170;--c21:30,64,175;--c22:107,33,168;--c23:24,14,8;--c24:60,36,20;--c25:4,7,24;--c26:12,10,9;--c27:23,18,15;--c28:46,36,28;--c29:184,169,154;--c30:21,17,14;--c31:58,45,35;--c32:58,44,34;--c33:27,22,18;--c34:67,52,42;--c35:42,32,24;--c36:94,66,47;--c37:148,106,71;--c38:111,78,55;--c39:78,52,36;--c40:96,66,46;--c41:62,42,30;--c42:232,217,181;--c43:201,162,126;--c44:36,27,20;--c45:51,38,27;--c46:20,16,13;--c47:47,38,30;--c48:125,110,96;--c49:35,27,21;--c50:166,124,91;--c51:42,33,25;--c52:143,129,115;--c53:239,228,204;--c54:176,157,132;--c55:244,236,219;--c56:216,200,162;--c57:185,170,136;--c58:241,232,211;--c59:107,98,70;--c60:138,126,90;--c61:223,183,78;--c62:143,180,201;--c63:29,23,18;--c64:33,26,20;--c65:45,35,26;--c66:185,154,112;--c67:227,207,168;--c68:111,147,168;--c69:169,203,224;--c70:210,191,147;--c71:242,230,198;--c72:255,224,176;--c73:255,200,140;--c74:169,152,135;--c75:201,162,122;--c76:5,5,6;--c77:7,6,5;--c78:5,5,5;--c79:246,236,208;--c80:205,185,138;--c81:110,76,40;--c82:210,184,138;--c83:60,40,20;--c84:251,240,211;--c85:212,185,124;--c86:243,223,178;--c87:201,160,106;--c88:8,10,11;--c89:245,225,170;--c90:10,9,8;--c91:7,7,7;--c92:217,191,134;--c93:47,42,37;--c94:241,226,184;--c95:248,240,221;--c96:183,166,143;--c97:209,180,140;--c98:232,207,159;--c99:230,197,142;--c100:180,128,79;--c101:27,18,10;--c102:236,213,166;--c103:217,191,134;--c104:245,225,170;--c105:9,8,7;--c106:251,240,211;--c107:212,185,124;--c108:27,23,19;--c109:10,12,13;--c110:6,7,8;--c111:11,10,9;--c112:192,162,118;--c113:234,217,179;--c114:214,189,143;--c115:8,7,6;--c116:5,4,3;--c117:205,188,164;--c118:228,214,189;--c119:107,82,57;--c120:7,6,6;--c121:243,223,178;--c122:201,160,106;--c123:246,234,208;--c124:6,5,4;--c125:5,4,3;--c126:191,174,154;--c127:201,160,122;--c128:244,236,219;--c129:232,217,181;--c130:8,7,6;--c131:203,191,166;--c132:168,156,136;--c133:24,24,26;--c134:8,8,9;--c135:189,184,176;--c136:201,160,122;--c137:138,98,68;--c138:216,200,162;--c139:228,211,168;--c140:201,143,78;--c141:227,201,166;--c142:251,243,222;--c143:255,244,222;--c144:255,226,180;--c145:230,207,159;--c146:255,250,240;--c147:255,243,214;--c148:217,180,124;--c149:236,208,160;--c150:243,220,180;--c151:192,141,90;--c152:111,100,88;--c153:10,8,7;--c154:185,171,154;--c155:28,23,19;--c156:226,190,142;--c157:214,176,128;--c158:255,240,208;--c159:241,230,204;--c160:201,162,122;--c161:241,230,204;--c162:250,246,239;--c163:216,194,162;--c164:161,128,96;--c165:190,173,148;--c166:205,173,126;--c167:221,191,145;--c168:221,208,189;--c169:122,94,66;--c170:187,150,95;--c171:242,229,209;--c172:228,202,163;--c173:172,151,119;--c174:225,203,170;--c175:16,14,11;--c176:243,234,220;--c177:206,189,163}
-:root[data-skin="blanco"]{--c1:132,132,132;--c2:147,147,147;--c3:59,59,59;--c4:20,20,20;--c5:170,170,170;--c6:108,108,108;--c7:46,46,46;--c8:79,79,79;--c9:69,69,69;--c10:20,20,20;--c11:12,12,12;--c12:1,1,1;--c13:0,0,0;--c14:0,0,0;--c15:5,5,5;--c16:36,36,36;--c17:10,10,10;--c18:96,96,96;--c19:143,143,143;--c20:229,229,229;--c21:66,66,66;--c22:71,71,71;--c23:16,16,16;--c24:41,41,41;--c25:8,8,8;--c26:10,10,10;--c27:19,19,19;--c28:38,38,38;--c29:209,209,209;--c30:18,18,18;--c31:48,48,48;--c32:47,47,47;--c33:23,23,23;--c34:55,55,55;--c35:34,34,34;--c36:72,72,72;--c37:119,119,119;--c38:85,85,85;--c39:58,58,58;--c40:73,73,73;--c41:47,47,47;--c42:236,236,236;--c43:207,207,207;--c44:29,29,29;--c45:41,41,41;--c46:17,17,17;--c47:40,40,40;--c48:117,117,117;--c49:29,29,29;--c50:151,151,151;--c51:35,35,35;--c52:149,149,149;--c53:242,242,242;--c54:195,195,195;--c55:246,246,246;--c56:228,228,228;--c57:208,208,208;--c58:244,244,244;--c59:97,97,97;--c60:138,138,138;--c61:218,218,218;--c62:143,180,201;--c63:24,24,24;--c64:27,27,27;--c65:37,37,37;--c66:193,193,193;--c67:245,245,245;--c68:111,147,168;--c69:169,203,224;--c70:223,223,223;--c71:242,242,242;--c72:241,241,241;--c73:232,232,232;--c74:188,188,188;--c75:235,235,235;--c76:5,5,5;--c77:6,6,6;--c78:5,5,5;--c79:245,245,245;--c80:220,220,220;--c81:82,82,82;--c82:221,221,221;--c83:44,44,44;--c84:247,247,247;--c85:220,220,220;--c86:239,239,239;--c87:203,203,203;--c88:10,10,10;--c89:240,240,240;--c90:9,9,9;--c91:7,7,7;--c92:224,224,224;--c93:43,43,43;--c94:240,240,240;--c95:248,248,248;--c96:205,205,205;--c97:219,219,219;--c98:232,232,232;--c99:245,245,245;--c100:200,200,200;--c101:20,20,20;--c102:235,235,235;--c103:240,240,240;--c104:240,240,240;--c105:8,8,8;--c106:247,247,247;--c107:220,220,220;--c108:24,24,24;--c109:12,12,12;--c110:7,7,7;--c111:10,10,10;--c112:203,203,203;--c113:236,236,236;--c114:223,223,223;--c115:7,7,7;--c116:4,4,4;--c117:223,223,223;--c118:235,235,235;--c119:87,87,87;--c120:6,6,6;--c121:239,239,239;--c122:203,203,203;--c123:245,245,245;--c124:5,5,5;--c125:4,4,4;--c126:214,214,214;--c127:205,205,205;--c128:246,246,246;--c129:236,236,236;--c130:7,7,7;--c131:223,223,223;--c132:192,192,192;--c133:24,24,24;--c134:8,8,8;--c135:219,219,219;--c136:205,205,205;--c137:108,108,108;--c138:228,228,228;--c139:233,233,233;--c140:185,185,185;--c141:230,230,230;--c142:249,249,249;--c143:250,250,250;--c144:242,242,242;--c145:232,232,232;--c146:253,253,253;--c147:249,249,249;--c148:219,219,219;--c149:255,255,255;--c150:245,245,245;--c151:214,214,214;--c152:102,102,102;--c153:8,8,8;--c154:210,210,210;--c155:24,24,24;--c156:225,225,225;--c157:218,218,218;--c158:248,248,248;--c159:243,243,243;--c160:206,206,206;--c161:243,243,243;--c162:251,251,251;--c163:226,226,226;--c164:154,154,154;--c165:212,212,212;--c166:214,214,214;--c167:225,225,225;--c168:232,232,232;--c169:99,99,99;--c170:188,188,188;--c171:243,243,243;--c172:230,230,230;--c173:186,186,186;--c174:230,230,230;--c175:14,14,14;--c176:245,245,245;--c177:223,223,223}
 :root[data-skin="boli"]{--c1:250,89,176;--c2:220,44,187;--c3:12,13,46;--c4:13,14,55;--c5:34,211,238;--c6:255,61,154;--c7:199,51,182;--c8:241,78,173;--c9:220,44,187;--c10:8,10,38;--c11:10,12,46;--c12:2,3,16;--c13:8,10,38;--c14:6,8,30;--c15:4,5,22;--c16:38,14,110;--c17:10,10,48;--c18:255,61,154;--c19:34,211,238;--c20:234,190,209;--c21:90,60,200;--c22:190,40,130;--c23:7,7,25;--c24:15,16,65;--c25:5,5,22;--c26:7,8,26;--c27:11,11,27;--c28:22,23,52;--c29:216,170,192;--c30:11,11,24;--c31:28,28,65;--c32:27,27,65;--c33:14,14,31;--c34:37,34,75;--c35:19,20,47;--c36:226,40,140;--c37:255,120,80;--c38:255,61,154;--c39:70,52,190;--c40:20,170,215;--c41:255,150,40;--c42:242,198,217;--c43:234,145,187;--c44:16,17,40;--c45:23,24,55;--c46:10,10,23;--c47:23,24,54;--c48:183,119,159;--c49:16,17,40;--c50:212,116,170;--c51:19,20,48;--c52:189,139,167;--c53:246,216,228;--c54:212,153,182;--c55:246,236,246;--c56:231,184,205;--c57:219,155,186;--c58:247,221,232;--c59:183,87,161;--c60:195,112,163;--c61:255,176,32;--c62:255,72,176;--c63:15,15,32;--c64:17,17,36;--c65:21,22,50;--c66:223,134,179;--c67:255,170,215;--c68:226,33,194;--c69:255,133,190;--c70:238,162,197;--c71:249,211,227;--c72:247,206,223;--c73:244,183,210;--c74:207,155,181;--c75:255,122,190;--c76:6,6,24;--c77:6,6,24;--c78:6,6,24;--c79:249,220,232;--c80:234,155,192;--c81:206,45,187;--c82:238,155,194;--c83:15,16,65;--c84:249,213,228;--c85:243,142,190;--c86:246,200,220;--c87:236,127,181;--c88:6,6,24;--c89:246,196,217;--c90:6,6,24;--c91:6,6,24;--c92:244,152,195;--c93:25,26,59;--c94:247,202,221;--c95:250,242,250;--c96:217,161,188;--c97:238,156,194;--c98:243,181,208;--c99:255,92,170;--c100:255,140,60;--c101:30,6,36;--c102:245,187,212;--c103:244,152,195;--c104:246,196,217;--c105:6,6,24;--c106:249,213,228;--c107:243,142,190;--c108:15,15,32;--c109:6,6,24;--c110:6,6,24;--c111:6,6,24;--c112:228,138,182;--c113:243,197,217;--c114:241,159,197;--c115:6,6,24;--c116:2,2,6;--c117:224,184,202;--c118:240,203,219;--c119:198,63,174;--c120:6,6,24;--c121:246,200,220;--c122:236,127,181;--c123:249,220,232;--c124:6,6,24;--c125:6,6,24;--c126:221,170,194;--c127:233,142,185;--c128:246,217,229;--c129:242,198,217;--c130:4,4,10;--c131:223,185,202;--c132:206,156,181;--c133:19,19,31;--c134:9,8,9;--c135:216,190,202;--c136:233,142,185;--c137:209,82,166;--c138:231,184,205;--c139:239,189,211;--c140:240,103,176;--c141:239,187,210;--c142:249,224,234;--c143:251,226,236;--c144:247,209,225;--c145:242,181,208;--c146:253,242,246;--c147:249,220,232;--c148:246,142,191;--c149:244,184,210;--c150:246,201,220;--c151:231,115,176;--c152:176,110,156;--c153:6,6,11;--c154:217,170,192;--c155:15,15,32;--c156:239,169,201;--c157:243,146,191;--c158:249,214,229;--c159:247,216,229;--c160:233,142,185;--c161:247,216,229;--c162:253,236,243;--c163:150,226,244;--c164:34,190,225;--c165:216,170,192;--c166:238,143,188;--c167:249,157,199;--c168:232,206,217;--c169:214,36,150;--c170:255,107,120;--c171:251,217,231;--c172:243,181,208;--c173:204,148,177;--c174:238,189,211;--c175:5,5,22;--c176:246,217,229;--c177:223,185,202}
 
 :root{
@@ -3556,6 +3553,7 @@ document.addEventListener("visibilitychange", function(){ document.body.classLis
     x.restore();
   }
 
+  var bolito={c:null,w:0,h:0};
   /* ---- Tema Boli Gourmet: isla y barco en neón (rosa, cian y mango) ---- */
   function neoIsland(cx,iw,ih,t){
     var CY="34,211,238", PK="255,61,154", MN="255,176,32", k, f;
@@ -3600,6 +3598,96 @@ document.addEventListener("visibilitychange", function(){ document.body.classLis
       }
       x.fillStyle="rgb(12,8,44)"; x.beginPath(); x.arc(tx-1,ty+2,Math.max(1.2,iw*.007),0,6.2832); x.arc(tx+2,ty+2.5,Math.max(1.2,iw*.007),0,6.2832); x.fill();
     }
+    /* gatito que pasea por la isla: sigue la pendiente, camina con las patas, se detiene en los extremos */
+    (function(){
+      /* altura del terreno (misma curva que la isla) */
+      var pts=[], c=[[cx-.5*iw,HY,cx-.38*iw,HY-.1*ih,cx-.3*iw,HY-.55*ih,cx-.12*iw,HY-.62*ih],
+        [cx-.12*iw,HY-.62*ih,cx-.02*iw,HY-.66*ih,cx+.05*iw,HY-.95*ih,cx+.18*iw,HY-.8*ih],
+        [cx+.18*iw,HY-.8*ih,cx+.3*iw,HY-.65*ih,cx+.38*iw,HY-.12*ih,cx+.5*iw,HY]];
+      for(var i=0;i<3;i++) for(var j=0;j<=24;j++){ var m=j/24, n=1-m, B=c[i];
+        pts.push([n*n*n*B[0]+3*n*n*m*B[2]+3*n*m*m*B[4]+m*m*m*B[6], n*n*n*B[1]+3*n*n*m*B[3]+3*n*m*m*B[5]+m*m*m*B[7]]); }
+      function surf(X){ for(var k=1;k<pts.length;k++){ if(pts[k][0]>=X){ var a0=pts[k-1],b0=pts[k],d=b0[0]-a0[0]; return d>0?a0[1]+(b0[1]-a0[1])*(X-a0[0])/d:b0[1]; } } return HY; }
+      var u=Math.max(ih*.5,12), xa=cx-iw*.3, xb=cx+iw*.3, Tm=16, Tp=5, seg=Tm+Tp, f=still?3:t%(2*seg), prog, dir, moving;
+      if(f<Tm){ prog=f/Tm; dir=1; moving=true; }
+      else if(f<seg){ prog=1; dir=1; moving=false; }
+      else if(f<seg+Tm){ prog=1-(f-seg)/Tm; dir=-1; moving=true; }
+      else { prog=0; dir=-1; moving=false; }
+      if(still){ prog=.4; moving=false; }
+      var e=prog*prog*(3-2*prog), gx=xa+(xb-xa)*e, gy=surf(gx)+u*.04;
+      var ang=Math.atan2(surf(gx+4)-surf(gx-4),8);
+      var ph=moving?(dir>0?gx:-gx)/(u*.62)*3.1416:0, bob=moving?Math.abs(Math.sin(ph))*u*.035:0, wag=still?0:Math.sin(t*2.2)*.22;
+      /* Bolito: boli saltarín (mascota original). Se dibuja en un lienzo aparte para poder darle la mordida. */
+      var OUT="rgb(38,16,78)", hp=moving?Math.abs(gx)/(u*1.15)*3.1416:0, ha=moving?Math.abs(Math.sin(hp)):0;
+      var yOff=moving?ha*u*.42:Math.sin(t*2.6)*u*.015, sq=moving?1-.13*Math.pow(1-ha,10):1+(still?0:Math.sin(t*2.6)*.012);
+      var lean=moving?.1*dir*(ha>.15?1:0):0, hap=!still&&!moving, hf=hap?Math.min(1,Math.max(0,((f<seg?f-Tm:f-seg-Tm))/Tp)):0;
+      var S=2, ow=Math.ceil(u*3.2), oh=Math.ceil(u*3.1), ox=ow/2, oy=oh-4;
+      if(!bolito.c||bolito.w!==ow||bolito.h!==oh){ bolito.c=document.createElement("canvas"); bolito.c.width=ow*S; bolito.c.height=oh*S; bolito.w=ow; bolito.h=oh; }
+      var X0=x, oc=bolito.c; x=oc.getContext("2d"); x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,oc.width,oc.height); x.setTransform(S,0,0,S,ox*S,oy*S);
+      x.lineJoin="round"; x.lineCap="round";
+      /* palito */
+      x.fillStyle="rgb(246,214,160)"; x.strokeStyle=OUT; x.lineWidth=1.1;
+      x.beginPath(); if(x.roundRect) x.roundRect(-.08*u,-.55*u,.16*u,.55*u,.08*u); else x.rect(-.08*u,-.55*u,.16*u,.55*u); x.fill(); x.stroke();
+      /* brazos: al saltar suben; al pararse, saluda con uno */
+      var aL=moving?-.5-ha*.5:Math.sin(t*1.6)*.12, aR=moving?aL:(hap?-1.0+Math.sin(t*8)*.3:aL);
+      function arm(sd,av){ var ex2=sd*.66*u, ey2=-1.0*u+av*.5*u;
+        x.lineWidth=Math.max(2.2,.1*u)+1.4; x.strokeStyle=OUT; x.beginPath(); x.moveTo(sd*.4*u,-1.0*u); x.lineTo(ex2,ey2); x.stroke();
+        x.lineWidth=Math.max(2.2,.1*u); x.strokeStyle="rgb(255,140,185)"; x.beginPath(); x.moveTo(sd*.4*u,-1.0*u); x.lineTo(ex2,ey2); x.stroke(); }
+      arm(-1,aL); arm(1,aR);
+      /* cuerpo */
+      var bx0=-.42*u, by1=-1.78*u, bw=.84*u, bh=1.34*u;
+      function bodyPath(){ x.beginPath(); if(x.roundRect) x.roundRect(bx0,by1,bw,bh,[.42*u,.42*u,.12*u,.12*u]); else x.rect(bx0,by1,bw,bh); }
+      var gr2=x.createLinearGradient(0,by1,0,by1+bh); gr2.addColorStop(0,"rgb(255,120,175)"); gr2.addColorStop(1,"rgb(255,150,150)");
+      bodyPath(); x.fillStyle=gr2; x.fill();
+      x.save(); bodyPath(); x.clip();
+      x.fillStyle="rgb(255,176,50)"; x.beginPath(); x.moveTo(bx0,-.92*u);
+      for(var k=0;k<=8;k++){ x.lineTo(bx0+bw*k/8,-.92*u+Math.sin(k*1.5+(still?0:t*1.4))*.04*u); }
+      x.lineTo(bx0+bw,-.4*u); x.lineTo(bx0,-.4*u); x.closePath(); x.fill();
+      /* chispas de colores */
+      var sp=[[-.2,-1.68,"#22d3ee",.5],[.02,-1.72,"#fff",-.6],[.14,-1.6,"#a78bfa",.9],[-.33,-1.52,"#fde047",-.4],[.33,-1.12,"#22d3ee",.7],[-.32,-1.05,"#fff",-.8],[.12,-1.02,"#a78bfa",.3]];
+      x.lineWidth=Math.max(1.4,.055*u);
+      for(var q=0;q<sp.length;q++){ x.strokeStyle=sp[q][2]; var sx3=sp[q][0]*u, sy3=sp[q][1]*u, sa=sp[q][3], dl=.05*u;
+        x.beginPath(); x.moveTo(sx3-Math.cos(sa)*dl,sy3-Math.sin(sa)*dl); x.lineTo(sx3+Math.cos(sa)*dl,sy3+Math.sin(sa)*dl); x.stroke(); }
+      x.fillStyle="rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(bx0+.12*u,-1.3*u,.045*u,.26*u,0,0,6.2832); x.fill();
+      x.beginPath(); x.arc(bx0+.12*u,-1.6*u,.032*u,0,6.2832); x.fill();
+      x.restore();
+      bodyPath(); x.strokeStyle=OUT; x.lineWidth=1.3; x.stroke();
+      /* mordida en la esquina superior derecha */
+      var bites=[[.36,-1.7,.19],[.5,-1.48,.15],[.2,-1.86,.13]];
+      x.save(); x.globalCompositeOperation="destination-out"; x.fillStyle="#000";
+      for(q=0;q<bites.length;q++){ x.beginPath(); x.arc(bites[q][0]*u,bites[q][1]*u,bites[q][2]*u,0,6.2832); x.fill(); }
+      x.restore();
+      x.save(); bodyPath(); x.clip(); x.strokeStyle=OUT; x.lineWidth=1.3;
+      for(q=0;q<bites.length;q++){ x.beginPath(); x.arc(bites[q][0]*u,bites[q][1]*u,bites[q][2]*u,0,6.2832); x.stroke(); }
+      x.restore();
+      /* gotita que escurre de la mordida */
+      var dp=still?.4:(t*.45)%1, dy=-1.38*u+dp*.75*u, dsz=.05*u*(1-dp*.3);
+      x.globalAlpha=Math.min(1,(1-dp)*2.2); x.fillStyle="rgb(255,120,175)"; x.strokeStyle=OUT; x.lineWidth=.9;
+      x.beginPath(); x.moveTo(.5*u,dy-dsz*1.7); x.quadraticCurveTo(.5*u+dsz*1.3,dy,.5*u,dy+dsz); x.quadraticCurveTo(.5*u-dsz*1.3,dy,.5*u,dy-dsz*1.7); x.fill(); x.stroke(); x.globalAlpha=1;
+      /* carita */
+      var ey=-1.38*u, bl=(!still&&(t%4.3)>4.17)?.12:1, er=Math.max(1.3,.065*u);
+      x.fillStyle="rgba(255,90,150,.5)";
+      x.beginPath(); x.ellipse(-.27*u,-1.2*u,.1*u,.055*u,0,0,6.2832); x.fill(); x.beginPath(); x.ellipse(.27*u,-1.2*u,.1*u,.055*u,0,0,6.2832); x.fill();
+      var sd2;
+      if(hap){ x.strokeStyle=OUT; x.lineWidth=Math.max(1.2,.05*u);
+        for(sd2=-1;sd2<=1;sd2+=2){ x.beginPath(); x.arc(sd2*.17*u,ey+.03*u,.07*u,3.4,6.0); x.stroke(); }
+      } else { x.fillStyle=OUT; for(sd2=-1;sd2<=1;sd2+=2){ x.beginPath(); x.ellipse(sd2*.17*u,ey,er,er*1.25*bl,0,0,6.2832); x.fill(); }
+        if(bl>.5){ x.fillStyle="#fff"; for(sd2=-1;sd2<=1;sd2+=2){ x.beginPath(); x.arc(sd2*.17*u-er*.3,ey-er*.4,Math.max(.5,er*.3),0,6.2832); x.fill(); } } }
+      x.strokeStyle=OUT; x.lineWidth=Math.max(1.1,.045*u); x.beginPath();
+      if(hap){ x.arc(0,-1.2*u,.1*u,.15,3.0); } else { x.moveTo(-.07*u,-1.17*u); x.lineTo(.07*u,-1.17*u); }
+      x.stroke();
+      /* corazoncito */
+      if(hap&&hf>.05&&hf<.95){ var hy2=-1.98*u-hf*.35*u, hs=.14*u; x.globalAlpha=Math.sin(hf*3.1416); x.fillStyle="rgb(255,61,154)";
+        x.beginPath(); x.moveTo(0,hy2+hs*.9); x.bezierCurveTo(-hs*1.6,hy2-hs*.2,-hs*.7,hy2-hs*1.3,0,hy2-hs*.5);
+        x.bezierCurveTo(hs*.7,hy2-hs*1.3,hs*1.6,hy2-hs*.2,0,hy2+hs*.9); x.fill(); x.globalAlpha=1; }
+      x=X0;
+      /* al lienzo principal: sombra, brinco y brillo */
+      x.save(); x.translate(gx,gy); x.rotate(ang);
+      x.fillStyle="rgba(6,4,26,"+(.42-ha*.2)+")"; x.beginPath(); x.ellipse(0,0,.5*u*(1-ha*.3),.06*u,0,0,6.2832); x.fill();
+      x.translate(0,-yOff); x.rotate(lean); x.scale(1/sq,sq);
+      x.shadowColor="rgba("+PK+",.6)"; x.shadowBlur=9;
+      x.drawImage(bolito.c,-ox,-oy,ow,oh);
+      x.restore();
+    })();
     /* farol de la costa: dos luces cálidas que parpadean suave */
     for(k=0;k<2;k++){
       var lx=cx+iw*(k?-.18:.3), ly=HY-ih*(k?.34:.3), fl2=still?1:.7+.3*Math.sin(t*1.7+k*2);
@@ -3691,6 +3779,39 @@ document.addEventListener("visibilitychange", function(){ document.body.classLis
           x.beginPath(); x.moveTo(X,Y-L); x.lineTo(X,Y+L); x.stroke();
         }
       }
+      /* constelación de Acuario y Urano */
+      (function(){
+        var sm=W<700, bw=sm?W*.38:Math.min(W*.2,260), bh=bw*.62, x0=W*(sm?.52:.62)+px*-8, y0=sm?72:84;
+        var P=[[.08,.30],[.32,.22],[.58,.42],[.52,.56],[.70,.52],[.66,.34],[.44,.80],[.28,.68]];
+        var E=[[0,1],[1,2],[2,3],[2,4],[2,5],[5,4],[3,6],[6,7]];
+        x.save(); x.lineWidth=.8; x.lineCap="round";
+        for(var e=0;e<E.length;e++){
+          var A=P[E[e][0]],B=P[E[e][1]];
+          x.strokeStyle="rgba(150,235,245,.17)";
+          x.beginPath(); x.moveTo(x0+A[0]*bw,y0+A[1]*bh); x.lineTo(x0+B[0]*bw,y0+B[1]*bh); x.stroke();
+        }
+        for(var q=0;q<P.length;q++){
+          var tw2=still?.8:.7+.3*Math.sin(t*.9+q*1.7), r=(q===1||q===2?1.9:1.4), sx2=x0+P[q][0]*bw, sy2=y0+P[q][1]*bh;
+          var gg=x.createRadialGradient(sx2,sy2,0,sx2,sy2,r*5);
+          gg.addColorStop(0,"rgba(190,245,255,"+(.35*tw2)+")"); gg.addColorStop(1,"rgba(190,245,255,0)");
+          x.fillStyle=gg; x.fillRect(sx2-r*5,sy2-r*5,r*10,r*10);
+          x.fillStyle="rgba(235,252,255,"+(.9*tw2)+")"; x.beginPath(); x.arc(sx2,sy2,r,0,6.2832); x.fill();
+        }
+        x.font="500 9px Montserrat,system-ui,sans-serif"; x.textAlign="left"; x.fillStyle="rgba(190,240,250,.38)";
+        if(x.letterSpacing!==undefined) x.letterSpacing="3px";
+        /* Urano: disco azul verdoso con anillo fino casi vertical */
+        var ux=sm?W*.2:Math.min(x0+bw*.98,W-22), uy=sm?y0+bh*.35:y0+bh*.14, ur=sm?5:7;
+        var ug=x.createRadialGradient(ux,uy,0,ux,uy,ur*4);
+        ug.addColorStop(0,"rgba(130,235,240,.28)"); ug.addColorStop(1,"rgba(130,235,240,0)");
+        x.fillStyle=ug; x.fillRect(ux-ur*4,uy-ur*4,ur*8,ur*8);
+        x.strokeStyle="rgba(170,240,245,.5)"; x.lineWidth=.9;
+        x.beginPath(); x.ellipse(ux,uy,ur*.55,ur*1.9,.18,0,6.2832); x.stroke();
+        var dg=x.createRadialGradient(ux-ur*.35,uy-ur*.35,ur*.1,ux,uy,ur);
+        dg.addColorStop(0,"#d9fbff"); dg.addColorStop(.6,"#7fdde6"); dg.addColorStop(1,"#3fa9bd");
+        x.fillStyle=dg; x.beginPath(); x.arc(ux,uy,ur,0,6.2832); x.fill();
+        if(x.letterSpacing!==undefined) x.letterSpacing="0px";
+        x.restore();
+      })();
       /* estrella fugaz (solo tema Boli, de vez en cuando) */
       if(!still){
         if(!shoot&&t>nextShoot) shoot={t0:t,x:W*(.1+Math.random()*.55),y:HY*(.05+Math.random()*.25),len:140+Math.random()*80};
@@ -4047,56 +4168,6 @@ body:not([data-mode="home"]):not([data-mode="admin"]) .hero .depth{display:none}
     tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2;
     if(!raf) raf = requestAnimationFrame(tick);
   }, {passive: true});
-})();
-</script>
-<button type="button" id="skinBtn" class="skinbtn" aria-label="Cambiar tema" title="Cambiar tema">
-  <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="16" r="8.5" fill="currentColor"/><path d="M7 27a17 17 0 0 0 34 0 21 10.5 0 0 1-34 0z" fill="currentColor"/></svg>
-</button>
-<span id="skinLbl" class="skinlbl" role="status" aria-live="polite"></span>
-<style id="skin-btn">
-/* ---------- Botón para cambiar de tema ---------- */
-.skinbtn{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:65;
-  width:48px;height:48px;min-width:0;padding:0 !important;border-radius:50% !important;display:grid;place-items:center;color:#fff;cursor:pointer;
-  background:rgba(255,255,255,.08) !important;border:1px solid rgba(255,255,255,.3) !important;
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 26px -10px rgba(0,0,0,.8);
-  transition:box-shadow .4s ease,border-color .4s ease,background .4s ease,transform .12s}
-.skinbtn:hover{border-color:rgba(255,255,255,.7) !important;background:rgba(255,255,255,.14) !important;box-shadow:0 0 22px var(--blue),0 10px 26px -10px rgba(0,0,0,.8)}
-.skinbtn:active{transform:scale(.94)}
-.skinbtn svg{width:26px;height:26px;display:block}
-.skinbtn.spin svg{animation:skinspin .7s cubic-bezier(.16,1,.3,1)}
-@keyframes skinspin{from{transform:rotate(-200deg) scale(.7)}to{transform:none}}
-.skinlbl{position:fixed;left:calc(max(16px,env(safe-area-inset-left)) + 60px);bottom:calc(18px + env(safe-area-inset-bottom,0px) + 11px);z-index:65;
-  padding:8px 16px;border-radius:999px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:#fff;
-  background:rgba(8,6,12,.78);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)}
-.skinlbl.show{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.skinbtn.spin svg{animation:none}}
-</style>
-<script>
-(function(){
-  var K = "bolis:skin:v1", ORDER = ["original", "azul", "lavanda", "blanco", "boli"];
-  var NAMES = {original: "Café y dorado", azul: "Azul oscuro", lavanda: "Lavanda", blanco: "Blanco y negro", boli: "Boli Gourmet"};
-  var BARS = {original: "#000000", azul: "#050a1c", lavanda: "#0f0718", blanco: "#000000", boli: "#080a26"};
-  var root = document.documentElement, btn = document.getElementById("skinBtn"), lbl = document.getElementById("skinLbl"), tm = 0;
-  if(!btn) return;
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if(!meta){ meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
-  function cur(){ var t = root.getAttribute("data-skin"); return ORDER.indexOf(t) < 0 ? "original" : t; }
-  function paint(){
-    meta.setAttribute("content", BARS[cur()]);
-    var n = NAMES[cur()];
-    btn.setAttribute("aria-label", "Cambiar tema (ahora: " + n + ")"); btn.title = "Cambiar tema · " + n;
-  }
-  btn.addEventListener("click", function(){
-    var n = ORDER[(ORDER.indexOf(cur()) + 1) % ORDER.length];
-    root.setAttribute("data-skin", n);
-    try{ localStorage.setItem(K, n); }catch(e){}
-    paint();
-    lbl.textContent = NAMES[n]; lbl.classList.add("show");
-    clearTimeout(tm); tm = setTimeout(function(){ lbl.classList.remove("show"); }, 1600);
-    btn.classList.remove("spin"); void btn.offsetWidth; btn.classList.add("spin");
-  });
-  paint();
 })();
 </script>
 <style id="admin-u">
