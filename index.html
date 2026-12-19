@@ -2500,48 +2500,120 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     function z(n){ return (n < 10 ? "0" : "") + n; }
     return "BI-" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds());
   }
+  /* Anchos Helvetica (AFM) para alinear texto en el PDF */
+  var TK_H = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  var TK_HB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+  try{ if(document.fonts && document.fonts.load) document.fonts.load('64px "Permanent Marker"'); }catch(e){}
+  function tkVar(n, d){
+    try{ var p = getComputedStyle(document.documentElement).getPropertyValue(n).trim().split(",").map(Number);
+      if(p.length === 3 && p.every(function(q){ return q >= 0 && q <= 255; })) return p; }catch(e){}
+    return d;
+  }
+  /* Encabezado del ticket: logo + "BOLI ISLAND" con la tipografía y los colores neón de la página */
+  function ticketBanner(BG, PK, MG, CY){
+    try{
+      var W = 1080, H = 300, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      var g = cv.getContext("2d");
+      g.fillStyle = "rgb(" + BG + ")"; g.fillRect(0, 0, W, H);
+      g.save(); g.translate(W / 2, H / 2); g.scale(3.4, 1);
+      var rg = g.createRadialGradient(0, 0, 4, 0, 0, H / 2);
+      rg.addColorStop(0, "rgba(" + PK + ",.30)"); rg.addColorStop(1, "rgba(" + PK + ",0)"); g.fillStyle = rg; g.fillRect(-W, -H / 2, W * 2, H); g.restore();
+      var lg = document.querySelector(".fsym"), lh = 200, lw = 0;
+      if(lg && lg.complete && lg.naturalWidth){ lw = lg.naturalWidth / lg.naturalHeight * lh; }
+      var size = 118, fam = '"Permanent Marker","Rock Salt","Comic Sans MS","Marker Felt",cursive', txt = "BOLI ISLAND", tw;
+      g.font = size + "px " + fam; tw = g.measureText(txt).width;
+      while(tw + lw + 50 > W - 80 && size > 40){ size -= 4; g.font = size + "px " + fam; tw = g.measureText(txt).width; }
+      var total = lw + (lw ? 40 : 0) + tw, x0 = (W - total) / 2;
+      if(lw){ g.drawImage(lg, x0, 36, lw, lh); }
+      var tx = x0 + lw + (lw ? 40 : 0);
+      var gr = g.createLinearGradient(tx, 0, tx + tw, 0); gr.addColorStop(0, "rgb(" + MG + ")"); gr.addColorStop(1, "rgb(" + PK + ")");
+      g.textBaseline = "alphabetic"; g.shadowColor = "rgba(" + PK + ",.85)"; g.shadowBlur = 26; g.fillStyle = gr; g.fillText(txt, tx, 150);
+      g.shadowBlur = 0; g.fillText(txt, tx, 150);
+      g.font = "600 34px Helvetica, Arial, sans-serif"; g.fillStyle = "rgb(" + CY + ")";
+      var tag = "E L E V A   T U   P A L A D A R", tgw = g.measureText(tag).width; g.fillText(tag, tx + (tw - tgw) / 2, 212);
+      var b64 = cv.toDataURL("image/jpeg", 0.93).split(",")[1];
+      return {bin: atob(b64), w: W, h: H};
+    }catch(e){ return null; }
+  }
   function ticketPdf(sale){
-    var d = new Date(sale.t || Date.now());
+    var d = new Date(sale.t || Date.now()), PW = 612, PH = 792;
     function z(n){ return (n < 10 ? "0" : "") + n; }
-    function pad(l, r, cols){ var sp = Math.max(1, cols - l.length - r.length); return l + new Array(sp + 1).join(" ") + r; }
-    function wrap(t, cols){ var out = [], w = String(t).split(" "), cur = ""; w.forEach(function(x){ while(x.length > cols){ if(cur){ out.push(cur); cur = ""; } out.push(x.slice(0, cols)); x = x.slice(cols); } if(!cur) cur = x; else if((cur + " " + x).length <= cols) cur += " " + x; else { out.push(cur); cur = x; } }); if(cur) out.push(cur); return out; }
-    var C = 36, SEP = new Array(C + 1).join("-"), L = [], count = 0, sum = 0;
-    function add(t, o){ o = o || {}; L.push({t: t, b: !!o.b, sz: o.sz || 9, c: !!o.c}); }
-    add("BOLI ISLAND", {b: 1, sz: 16, c: 1}); add("Ticket de compra", {c: 1}); add(SEP);
-    add("Folio: " + (sale.folio || ticketFolio(d)));
-    add("Fecha: " + z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + " " + z(d.getHours()) + ":" + z(d.getMinutes()));
-    if(sale.customer) wrap("Cliente: " + sale.customer, C).forEach(function(x){ add(x); });
-    add(SEP);
-    (sale.lines || []).forEach(function(l){
-      var sub = l.qty * l.price; count += l.qty; sum += sub;
-      wrap(l.name + " (boli de " + (l.type === "leche" ? "leche" : "agua") + ")", C).forEach(function(x){ add(x, {b: 1}); });
-      add(pad("  " + l.qty + " x " + money(l.price), money(sub), C));
-    });
-    if(sale.extra > 0){ add(pad("Otros", money(sale.extra), C)); sum += sale.extra; }
-    add(SEP);
-    add(pad("Piezas:", String(count), C));
-    add(pad("TOTAL", money(sale.total != null ? sale.total : sum), 30), {b: 1, sz: 11});
-    add(SEP); add("¡Gracias por tu compra!", {c: 1}); add("Boli Island", {c: 1});
-    /* a bytes WinAnsi (sin emojis) */
+    var BG = tkVar("--c13", [8, 10, 38]), CARD = tkVar("--c4", [13, 14, 55]), PK = tkVar("--c6", [255, 61, 154]), CY = tkVar("--c5", [34, 211, 238]),
+        TX = tkVar("--c55", [246, 236, 246]), MU = tkVar("--c117", [224, 184, 202]), LN = tkVar("--c31", [28, 28, 65]), MG = [255, 176, 32], WH = [255, 255, 255];
+    function rgb(c){ return c.map(function(v){ return (v / 255).toFixed(3); }).join(" "); }
     function enc(t){ var o = ""; for(var i = 0; i < t.length; i++){ var c = t.charCodeAt(i); if(c === 0x2014 || c === 0x2013) c = 45; if(c === 0x2022) c = 183; if(c === 0x2019 || c === 0x2018) c = 39; if(c === 0x201C || c === 0x201D) c = 34; if(c < 32 || c > 255) continue; var ch = String.fromCharCode(c); o += (ch === "(" || ch === ")" || ch === "\\") ? "\\" + ch : ch; } return o; }
-    var W = 226.8, M = 14, y = 22, ops = "";
-    L.forEach(function(r){
-      var lead = r.sz * 1.4, txt = enc(r.t), x = M;
-      if(r.c) x = Math.max(M, (W - txt.length * 0.6 * r.sz) / 2);
-      y += lead;
-      r.y = y; r.x = x; r.e = txt;
+    function tw(t, b, sz, tc){
+      var T = b ? TK_HB : TK_H, w = 0;
+      for(var i = 0; i < t.length; i++){
+        var c = String(t.charAt(i)).normalize("NFD").charCodeAt(0);
+        if(c === 0xBF) w += b ? 611 : 611; else if(c === 0xA1) w += 333; else if(c === 0xD7) w += 584; else if(c === 0xB7) w += 278;
+        else if(c >= 32 && c <= 126) w += T[c - 32]; else w += 556;
+      }
+      return w * sz / 1000 + (tc || 0) * t.length;
+    }
+    var bn = ticketBanner(BG, PK, MG, CY), pages = [], ops, y;
+    function T(t, x, yy, o){
+      o = o || {}; var b = !!o.b, sz = o.sz || 10, tc = o.tc || 0, w = tw(t, b, sz, tc), xx = x;
+      if(o.a === "r") xx = x - w + tc; else if(o.a === "c") xx = x - (w - tc) / 2;
+      ops.push("BT /" + (b ? "F2" : "F1") + " " + sz + " Tf " + tc + " Tc " + rgb(o.col || TX) + " rg " + xx.toFixed(2) + " " + (PH - yy).toFixed(2) + " Td (" + enc(t) + ") Tj ET");
+    }
+    function R(x, yy, w, h, col){ ops.push(rgb(col) + " rg " + x + " " + (PH - yy - h) + " " + w + " " + h + " re f"); }
+    function S(x, yy, w, h, col, lw){ ops.push(rgb(col) + " RG " + lw + " w " + x + " " + (PH - yy - h) + " " + w + " " + h + " re S"); }
+    function Ln(x1, y1, x2, y2, col, lw){ ops.push(rgb(col) + " RG " + lw + " w " + x1 + " " + (PH - y1) + " m " + x2 + " " + (PH - y2) + " l S"); }
+    function newPage(first){
+      ops = []; pages.push(ops);
+      R(0, 0, PW, PH, BG); S(22, 22, PW - 44, PH - 44, PK, 2.2); S(29, 29, PW - 58, PH - 58, CY, 0.7);
+      if(first){
+        if(bn) ops.push("q 540 0 0 150 36 " + (PH - 34 - 150) + " cm /Im1 Do Q"); else T("BOLI ISLAND", PW / 2, 110, {b: 1, sz: 40, tc: 3, col: PK, a: "c"});
+        y = 206;
+      } else { T("BOLI ISLAND", PW / 2, 70, {b: 1, sz: 18, tc: 4, col: PK, a: "c"}); T("Ticket " + (sale.folio || "") + " · continuación", PW / 2, 90, {sz: 9, col: MU, a: "c"}); y = 120; }
+    }
+    function head(){
+      R(48, y - 15, 516, 24, CARD);
+      T("SABOR", 60, y, {b: 1, sz: 8, tc: 1.6, col: CY}); T("TIPO", 290, y, {b: 1, sz: 8, tc: 1.6, col: CY});
+      T("CANT.", 430, y, {b: 1, sz: 8, tc: 1.6, col: CY, a: "r"}); T("PRECIO", 500, y, {b: 1, sz: 8, tc: 1.6, col: CY, a: "r"}); T("IMPORTE", 556, y, {b: 1, sz: 8, tc: 1.6, col: CY, a: "r"});
+      Ln(48, y + 9, 564, y + 9, PK, 1.2); y += 32;
+    }
+    newPage(true);
+    /* datos del ticket */
+    R(48, y, 516, 62, CARD); S(48, y, 516, 62, LN, 0.8);
+    T("FOLIO", 64, y + 22, {b: 1, sz: 8, tc: 1.6, col: MU}); T(sale.folio || ticketFolio(d), 64, y + 45, {b: 1, sz: 13});
+    T("FECHA", 250, y + 22, {b: 1, sz: 8, tc: 1.6, col: MU}); T(z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + "  " + z(d.getHours()) + ":" + z(d.getMinutes()), 250, y + 45, {b: 1, sz: 13});
+    if(sale.customer){ var cn = String(sale.customer); while(cn.length > 3 && tw(cn, true, 13, 0) > 130) cn = cn.slice(0, -1); T("CLIENTE", 420, y + 22, {b: 1, sz: 8, tc: 1.6, col: MU}); T(cn, 420, y + 45, {b: 1, sz: 13}); }
+    y += 62 + 40; head();
+    var count = 0, sum = 0;
+    (sale.lines || []).forEach(function(l){
+      if(y > 650){ newPage(false); head(); }
+      var sub = l.qty * l.price, nm = String(l.name); count += l.qty; sum += sub;
+      var cut = false; while(nm.length > 3 && tw(nm, true, 11, 0) > 215){ nm = nm.slice(0, -1); cut = true; } if(cut) nm = nm.replace(/\s+$/, "") + "...";
+      T(nm, 60, y, {b: 1, sz: 11});
+      R(290, y - 7, 7, 7, l.type === "leche" ? PK : CY); T(l.type === "leche" ? "Boli de leche" : "Boli de agua", 303, y, {sz: 10, col: MU});
+      T(String(l.qty), 430, y, {a: "r"}); T(money(l.price), 500, y, {a: "r", col: MU}); T(money(sub), 556, y, {a: "r", b: 1});
+      Ln(48, y + 10, 564, y + 10, LN, 0.7); y += 30;
     });
-    var H = Math.ceil(y + 24);
-    L.forEach(function(r){ ops += "BT /" + (r.b ? "F2" : "F1") + " " + r.sz + " Tf " + r.x.toFixed(2) + " " + (H - r.y).toFixed(2) + " Td (" + r.e + ") Tj ET\n"; });
-    var objs = [
-      "<< /Type /Catalog /Pages 2 0 R >>",
-      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>",
-      "<< /Length " + ops.length + " >>\nstream\n" + ops + "endstream",
-      "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>",
-      "<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>"
-    ];
-    var pdf = "%PDF-1.4\n", offs = [];
+    if(y > 560){ newPage(false); y = 130; }
+    y += 6;
+    if(sale.extra > 0){ T("Otros", 60, y, {col: MU}); T(money(sale.extra), 556, y, {a: "r", b: 1}); sum += sale.extra; y += 26; }
+    T("Piezas", 60, y, {col: MU}); T(String(count), 556, y, {a: "r", b: 1}); y += 34;
+    var tot = sale.total != null ? sale.total : sum;
+    R(304, y - 24, 260, 58, PK); S(309, y - 19, 250, 48, WH, 0.6);
+    T("TOTAL", 324, y + 11, {b: 1, sz: 11, tc: 2.6, col: WH}); T(money(tot), 546, y + 14, {a: "r", b: 1, sz: 26, col: WH});
+    T("¡Gracias por tu compra!", PW / 2, PH - 100, {b: 1, sz: 17, col: PK, a: "c"});
+    T("Boli Island  ·  Eleva tu paladar", PW / 2, PH - 78, {sz: 10, tc: 1, col: MU, a: "c"});
+    T("WhatsApp  222 580 3299", PW / 2, PH - 58, {b: 1, sz: 10, tc: 1.4, col: CY, a: "c"});
+    /* ensamblar el PDF */
+    var objs = [], n = 4 + (bn ? 1 : 0), kids = [], pageObjs = [];
+    objs[0] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    if(bn) objs[4] = "<< /Type /XObject /Subtype /Image /Width " + bn.w + " /Height " + bn.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bn.bin.length + " >>\nstream\n" + bn.bin + "\nendstream";
+    pages.forEach(function(p){
+      var content = p.join("\n"), pid = n + 1, cid = n + 2; n += 2; kids.push(pid + " 0 R");
+      objs[pid - 1] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH + "] /Contents " + cid + " 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >>" + (bn ? " /XObject << /Im1 5 0 R >>" : "") + " >> >>";
+      objs[cid - 1] = "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream";
+    });
+    objs[1] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + kids.length + " >>";
+    var pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n", offs = [];
     objs.forEach(function(o, i){ offs.push(pdf.length); pdf += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
     var xr = pdf.length;
     pdf += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n";
@@ -2555,20 +2627,16 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     a.href = u; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
     setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); }, 4000);
   }
-  /* Genera el ticket PDF y lo manda a WhatsApp: en celular abre "Compartir" con el PDF adjunto;
-     si el navegador no puede adjuntar archivos, descarga el PDF y abre WhatsApp para adjuntarlo. Devuelve true si se compartió. */
-  function ticketDeliver(sale, fallbackUrl){
+  /* Genera el ticket PDF (tamaño carta), lo descarga y abre el chat de WhatsApp del 222 580 3299 con el mensaje listo.
+     WhatsApp no permite que una página adjunte archivos sola: en el chat basta tocar el clip y elegir el PDF recién descargado. */
+  function ticketDeliver(sale, msg){
     sale.folio = sale.folio || ticketFolio(new Date(sale.t || Date.now()));
-    var blob = ticketPdf(sale), name = "ticket-" + sale.folio + ".pdf", file = null;
-    try{ file = new File([blob], name, {type: "application/pdf"}); }catch(e){}
-    var text = "Ticket Boli Island · Folio " + sale.folio + " · Total " + money(sale.total);
-    if(file && navigator.canShare && navigator.canShare({files: [file]})){
-      navigator.share({files: [file], title: "Ticket Boli Island", text: text}).catch(function(e){ if(!e || e.name !== "AbortError") downloadBlob(blob, name); });
-      return true;
-    }
+    var blob = ticketPdf(sale), name = "ticket-" + sale.folio + ".pdf";
     downloadBlob(blob, name);
-    if(fallbackUrl){ var w = null; try{ w = window.open(fallbackUrl, "_blank", "noopener"); }catch(e){} if(!w) setTimeout(function(){ location.href = fallbackUrl; }, 600); }
-    return false;
+    var text = msg || ("Hola Boli Island, te envío mi ticket de compra.\n\nFolio: " + sale.folio + "\nTotal: " + money(sale.total) + "\n\n(Adjunto el PDF del ticket)");
+    var url = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(text), w = null;
+    try{ w = window.open(url, "_blank"); if(w) w.opener = null; }catch(e){}
+    if(!w) setTimeout(function(){ location.href = url; }, 700);
   }
   function sendWhatsApp(lines, total){
     var count = 0, msg = "Hola Boli Island, quiero hacer un pedido:\n\n", rec = [];
@@ -2579,17 +2647,15 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     msg += "\nCantidad: " + count + (count === 1 ? " boli" : " bolis") + " a " + money(PRICE) + " c/u\nTotal a pagar: " + money(total);
     var sale = {t: new Date().toISOString(), lines: rec, total: total};
     sale.folio = ticketFolio(new Date(sale.t));
-    var url = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg + "\n\nTicket PDF: " + sale.folio + " (lo adjunto aquí)");
-    /* con "Compartir" el PDF va adjunto; si no, se descarga y se abre WhatsApp para adjuntarlo */
-    return ticketDeliver(sale, url) ? "share" : "download";
+    ticketDeliver(sale, msg + "\n\nFolio del ticket: " + sale.folio + "\n(Adjunto el PDF del ticket)");
   }
   function checkout(){
     var lines = cartLines(); if(!lines.length) return;
     if(mode === "user"){
       var tot = 0; lines.forEach(function(l){ tot += l.n * l.price; });
-      var how = sendWhatsApp(lines, tot);
+      sendWhatsApp(lines, tot);
       cart = {}; setDrawer(false); render();
-      toast(how === "share" ? "Elige WhatsApp para enviar tu ticket PDF" : "Ticket PDF descargado: adjúntalo en WhatsApp");
+      toast("Ticket PDF descargado: adjúntalo en el chat de WhatsApp");
       return;
     }
     var total = 0, rec = [];
