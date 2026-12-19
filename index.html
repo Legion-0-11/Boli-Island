@@ -2495,31 +2495,112 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
     $("todayInfo").textContent = "Hoy: " + n + (n === 1 ? " venta" : " ventas") + " · " + money(sum);
     $("bUndo").hidden = !sales.length;
   }
+  /* ---------- Ticket PDF: se genera en el navegador (sin librerías) por cada compra ---------- */
+  function ticketFolio(d){
+    function z(n){ return (n < 10 ? "0" : "") + n; }
+    return "BI-" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds());
+  }
+  function ticketPdf(sale){
+    var d = new Date(sale.t || Date.now());
+    function z(n){ return (n < 10 ? "0" : "") + n; }
+    function pad(l, r, cols){ var sp = Math.max(1, cols - l.length - r.length); return l + new Array(sp + 1).join(" ") + r; }
+    function wrap(t, cols){ var out = [], w = String(t).split(" "), cur = ""; w.forEach(function(x){ while(x.length > cols){ if(cur){ out.push(cur); cur = ""; } out.push(x.slice(0, cols)); x = x.slice(cols); } if(!cur) cur = x; else if((cur + " " + x).length <= cols) cur += " " + x; else { out.push(cur); cur = x; } }); if(cur) out.push(cur); return out; }
+    var C = 36, SEP = new Array(C + 1).join("-"), L = [], count = 0, sum = 0;
+    function add(t, o){ o = o || {}; L.push({t: t, b: !!o.b, sz: o.sz || 9, c: !!o.c}); }
+    add("BOLI ISLAND", {b: 1, sz: 16, c: 1}); add("Ticket de compra", {c: 1}); add(SEP);
+    add("Folio: " + (sale.folio || ticketFolio(d)));
+    add("Fecha: " + z(d.getDate()) + "/" + z(d.getMonth() + 1) + "/" + d.getFullYear() + " " + z(d.getHours()) + ":" + z(d.getMinutes()));
+    if(sale.customer) wrap("Cliente: " + sale.customer, C).forEach(function(x){ add(x); });
+    add(SEP);
+    (sale.lines || []).forEach(function(l){
+      var sub = l.qty * l.price; count += l.qty; sum += sub;
+      wrap(l.name + " (boli de " + (l.type === "leche" ? "leche" : "agua") + ")", C).forEach(function(x){ add(x, {b: 1}); });
+      add(pad("  " + l.qty + " x " + money(l.price), money(sub), C));
+    });
+    if(sale.extra > 0){ add(pad("Otros", money(sale.extra), C)); sum += sale.extra; }
+    add(SEP);
+    add(pad("Piezas:", String(count), C));
+    add(pad("TOTAL", money(sale.total != null ? sale.total : sum), 30), {b: 1, sz: 11});
+    add(SEP); add("¡Gracias por tu compra!", {c: 1}); add("Boli Island", {c: 1});
+    /* a bytes WinAnsi (sin emojis) */
+    function enc(t){ var o = ""; for(var i = 0; i < t.length; i++){ var c = t.charCodeAt(i); if(c === 0x2014 || c === 0x2013) c = 45; if(c === 0x2022) c = 183; if(c === 0x2019 || c === 0x2018) c = 39; if(c === 0x201C || c === 0x201D) c = 34; if(c < 32 || c > 255) continue; var ch = String.fromCharCode(c); o += (ch === "(" || ch === ")" || ch === "\\") ? "\\" + ch : ch; } return o; }
+    var W = 226.8, M = 14, y = 22, ops = "";
+    L.forEach(function(r){
+      var lead = r.sz * 1.4, txt = enc(r.t), x = M;
+      if(r.c) x = Math.max(M, (W - txt.length * 0.6 * r.sz) / 2);
+      y += lead;
+      r.y = y; r.x = x; r.e = txt;
+    });
+    var H = Math.ceil(y + 24);
+    L.forEach(function(r){ ops += "BT /" + (r.b ? "F2" : "F1") + " " + r.sz + " Tf " + r.x.toFixed(2) + " " + (H - r.y).toFixed(2) + " Td (" + r.e + ") Tj ET\n"; });
+    var objs = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>",
+      "<< /Length " + ops.length + " >>\nstream\n" + ops + "endstream",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>",
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>"
+    ];
+    var pdf = "%PDF-1.4\n", offs = [];
+    objs.forEach(function(o, i){ offs.push(pdf.length); pdf += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
+    var xr = pdf.length;
+    pdf += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n";
+    offs.forEach(function(o){ pdf += ("0000000000" + o).slice(-10) + " 00000 n \n"; });
+    pdf += "trailer\n<< /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF";
+    var bytes = new Uint8Array(pdf.length); for(var i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 255;
+    return new Blob([bytes], {type: "application/pdf"});
+  }
+  function downloadBlob(blob, name){
+    var a = document.createElement("a"), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); }, 4000);
+  }
+  /* Genera el ticket PDF y lo manda a WhatsApp: en celular abre "Compartir" con el PDF adjunto;
+     si el navegador no puede adjuntar archivos, descarga el PDF y abre WhatsApp para adjuntarlo. Devuelve true si se compartió. */
+  function ticketDeliver(sale, fallbackUrl){
+    sale.folio = sale.folio || ticketFolio(new Date(sale.t || Date.now()));
+    var blob = ticketPdf(sale), name = "ticket-" + sale.folio + ".pdf", file = null;
+    try{ file = new File([blob], name, {type: "application/pdf"}); }catch(e){}
+    var text = "Ticket Boli Island · Folio " + sale.folio + " · Total " + money(sale.total);
+    if(file && navigator.canShare && navigator.canShare({files: [file]})){
+      navigator.share({files: [file], title: "Ticket Boli Island", text: text}).catch(function(e){ if(!e || e.name !== "AbortError") downloadBlob(blob, name); });
+      return true;
+    }
+    downloadBlob(blob, name);
+    if(fallbackUrl){ var w = null; try{ w = window.open(fallbackUrl, "_blank", "noopener"); }catch(e){} if(!w) setTimeout(function(){ location.href = fallbackUrl; }, 600); }
+    return false;
+  }
   function sendWhatsApp(lines, total){
-    var count = 0, msg = "Hola Boli Island, quiero hacer un pedido:\n\n";
+    var count = 0, msg = "Hola Boli Island, quiero hacer un pedido:\n\n", rec = [];
     lines.forEach(function(l){
-      count += l.n;
+      count += l.n; rec.push({name: l.it.name, type: l.it.type, qty: l.n, price: l.price});
       msg += "• " + l.n + " × " + l.it.name + " (boli de " + (l.it.type === "leche" ? "leche" : "agua") + ") — " + money(l.n * l.price) + "\n";
     });
     msg += "\nCantidad: " + count + (count === 1 ? " boli" : " bolis") + " a " + money(PRICE) + " c/u\nTotal a pagar: " + money(total);
-    var url = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg);
-    var w = null; try{ w = window.open(url, "_blank", "noopener"); }catch(e){}
-    if(!w) location.href = url;
+    var sale = {t: new Date().toISOString(), lines: rec, total: total};
+    sale.folio = ticketFolio(new Date(sale.t));
+    var url = "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg + "\n\nTicket PDF: " + sale.folio + " (lo adjunto aquí)");
+    /* con "Compartir" el PDF va adjunto; si no, se descarga y se abre WhatsApp para adjuntarlo */
+    return ticketDeliver(sale, url) ? "share" : "download";
   }
   function checkout(){
     var lines = cartLines(); if(!lines.length) return;
     if(mode === "user"){
       var tot = 0; lines.forEach(function(l){ tot += l.n * l.price; });
-      sendWhatsApp(lines, tot);
-      cart = {}; setDrawer(false); render(); toast("Abriendo WhatsApp con tu pedido…");
+      var how = sendWhatsApp(lines, tot);
+      cart = {}; setDrawer(false); render();
+      toast(how === "share" ? "Elige WhatsApp para enviar tu ticket PDF" : "Ticket PDF descargado: adjúntalo en WhatsApp");
       return;
     }
     var total = 0, rec = [];
     lines.forEach(function(l){ l.it.qty = Math.max(0, l.it.qty - l.n); total += l.n * l.price; rec.push({name: l.it.name, type: l.it.type, qty: l.n, price: l.price}); });
-    sales.push({t: new Date().toISOString(), lines: rec, total: total});
+    var sale = {t: new Date().toISOString(), lines: rec, total: total};
+    sale.folio = ticketFolio(new Date(sale.t));
+    sales.push(sale);
     if(sales.length > 500) sales = sales.slice(-500);
     cart = {}; $("cReceived").value = "";
-    save(); render(); toast(mode === "user" ? "¡Gracias por tu compra! Total: " + money(total) : "Venta registrada: " + money(total));
+    save(); render(); toast("Venta registrada: " + money(total) + " · ticket " + sale.folio);
+    ticketDeliver(sale);
   }
   function undoLast(){
     var sv = sales.pop(); if(!sv) return;
@@ -2838,9 +2919,12 @@ body .hero .stext .tagline::after,body .rule{box-shadow:0 0 12px rgba(var(--c67)
   function payPending(id){
     var i = pendIndex(id); if(i < 0) return;
     var pd = pending.splice(i, 1)[0];
-    sales.push({t: new Date().toISOString(), lines: pd.lines, extra: pd.extra || 0, total: pd.total, customer: pd.customer});
+    var sale = {t: new Date().toISOString(), lines: pd.lines, extra: pd.extra || 0, total: pd.total, customer: pd.customer};
+    sale.folio = ticketFolio(new Date(sale.t));
+    sales.push(sale);
     if(sales.length > 500) sales = sales.slice(-500);
     save(); render(); toast("Pago registrado: " + pd.customer + " · " + money(pd.total));
+    ticketDeliver(sale);
   }
   function returnPending(id){
     var i = pendIndex(id); if(i < 0) return;
