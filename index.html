@@ -5538,6 +5538,50 @@ html body[data-mode="admin"] #viewAdmin #list li.glass > .cimgw img{display:bloc
 .sitefoot .flinks a#lnkPuebla svg{width:1.25em;height:1.25em;flex:none}
 .sitefoot .flinks a#lnkPuebla:hover,.sitefoot .flinks a#lnkPuebla:focus-visible{background:rgba(var(--a1,var(--c99)),.14);border-color:rgb(var(--a1,var(--c99)));color:#fff}
 @media (max-width:560px){.sitefoot .flinks a#lnkPuebla,.sitefoot .flinks a#lnkRappi{grid-column:1/-1}}
+
+/* ---------- Lema "Eleva tu paladar": composición mejorada (misma fuente, Josefin Sans) ---------- */
+html:root[data-skin="boli"] body[data-mode="home"] .hero{--tgs:clamp(2.3rem,6.2vw,5.2rem)}
+/* el texto queda por delante de las palmeras de la isla */
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext{position:relative;z-index:6}
+/* ELEVA TU: un poco más grande, con línea luminosa cian de entrada */
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.left .tagline{font-size:clamp(.9rem,1.9vw,1.3rem) !important;letter-spacing:.56em !important;padding-bottom:.75em !important}
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.left .tagline::before{width:clamp(28px,4vw,60px);height:2px;border-radius:2px;margin-right:1em;
+  background:linear-gradient(90deg,transparent,rgb(var(--c5)));box-shadow:0 0 10px rgba(var(--c5),.65)}
+/* PALADAR: halo rosa que respira */
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right .tagline{
+  filter:drop-shadow(0 0 1.5px rgba(255,255,255,.24)) drop-shadow(0 0 20px rgba(255,61,154,.34)) drop-shadow(0 10px 26px rgba(6,8,30,.55));
+  animation:tgBreath 6.5s ease-in-out 5.5s infinite}
+@keyframes tgBreath{
+  0%,100%{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.2)) drop-shadow(0 0 15px rgba(255,61,154,.24)) drop-shadow(0 10px 26px rgba(6,8,30,.55))}
+  50%{filter:drop-shadow(0 0 2px rgba(255,255,255,.42)) drop-shadow(0 0 32px rgba(255,61,154,.52)) drop-shadow(0 10px 26px rgba(6,8,30,.55))}}
+/* color: ELEVA TU cian-champaña (como la parte alta del logo); PALADAR champaña-rosa con un toque de atardecer */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  html:root[data-skin="boli"] body[data-mode="home"] .hero.cine .stext.left .tagline .w{
+    background-image:linear-gradient(105deg,transparent 0 40%,rgba(255,255,255,.95) 50%,transparent 60% 100%),linear-gradient(90deg,#9ff3ff,#f6dfeb 62%,#f3bcd2)}
+  html:root[data-skin="boli"] body[data-mode="home"] .hero.cine .stext.right .tagline .w{
+    background-image:linear-gradient(105deg,transparent 0 40%,rgba(255,255,255,.95) 50%,transparent 60% 100%),linear-gradient(180deg,#fff7fb 0%,#f9d2e2 40%,#f19fc3 78%,#f2b08f 100%)}
+}
+/* línea inferior: del ancho de la palabra, cian → champaña → rosa, con un destello que la recorre */
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right .rule{width:calc(var(--tgs) * 6.1);max-width:none;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgb(var(--c5)),rgb(var(--c145)) 42%,rgb(var(--c6)) 78%,transparent) !important;
+  box-shadow:0 0 14px rgba(var(--c6),.45) !important;transform-origin:left center;animation:ruleIn 1.6s cubic-bezier(.65,0,.35,1) 2.9s both}
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right .rule::before{box-shadow:0 0 14px rgba(var(--c5),.85)}
+html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right .rule::after{display:block;content:"";position:absolute;top:-2px;left:0;width:90px;height:6px;border-radius:6px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:0;animation:ruleRun 5.5s cubic-bezier(.45,0,.2,1) 5s infinite}
+@keyframes ruleIn{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes ruleRun{0%{left:-90px;opacity:0}12%{opacity:1}70%{opacity:1}100%{left:100%;opacity:0}}
+@media (max-width:900px){
+  html:root[data-skin="boli"] body[data-mode="home"] .hero{--tgs:clamp(2.2rem,13vw,3.4rem)}
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.left .tagline::before,
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.left .tagline::after{display:inline-block !important;content:"";width:26px;height:2px;border-radius:2px;margin:0 .8em;vertical-align:middle;position:static;box-shadow:none}
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.left .tagline::before{background:linear-gradient(90deg,transparent,rgb(var(--c5))) !important}
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.left .tagline::after{background:linear-gradient(90deg,rgb(var(--c145)),transparent) !important;transform:none;max-width:none;margin:0 0 0 .3em !important}
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right .rule{width:calc(var(--tgs) * 5.5);margin-inline:auto !important;transform-origin:center;
+    background:linear-gradient(90deg,transparent,rgb(var(--c5)),rgb(var(--c145)),rgb(var(--c6)),transparent) !important}
+}
+@media (prefers-reduced-motion: reduce){
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right :is(.tagline,.rule,.rule::after){animation:none !important}
+  html:root[data-skin="boli"] body[data-mode="home"] .hero .stext.right .rule::after{display:none}}
 </style>
 <script id="boli-logo">
 /* Logo a color (cian → rosa → mango) solo con el tema Boli Gourmet; en los demás temas se conserva el original */
